@@ -41,3 +41,7 @@ export { MessageBubble, TypingIndicator, type MessageBubbleProps } from './compo
 export { Steps, type StepsProps } from './components/Steps';
 export { Calendar, monthGrid, type CalendarProps } from './components/Calendar';
 export { DescriptionList, type DescriptionItem } from './components/DescriptionList';
+export { Collapsible, type CollapsibleProps } from './components/Collapsible';
+export { ReadMore, type ReadMoreProps } from './components/ReadMore';
+export { Marquee, type MarqueeProps } from './components/Marquee';
+export { Link, type LinkProps } from './components/Link';

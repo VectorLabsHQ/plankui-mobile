@@ -45,11 +45,11 @@ export default function App() {
 ## Components
 
 Navigation: NavBar (standard, center, large, medium, search, transparent, modal), NavBarButton, TabBar, SearchField, Steps.
-Inputs: Button, IconButton, TextField, PasswordField, TextArea, Select, Checkbox, RadioGroup, Switch, Slider, Stepper, SegmentedControl, Chip, ChipRow, Rating, Calendar.
-Lists and layout: Screen, Card, ListSection, ListItem, DescriptionList, Divider, Carousel, PageControl, Timeline.
+Inputs: Button, IconButton, TextField, PasswordField, TextArea, Select, Checkbox, RadioGroup, Switch, Slider, Stepper, SegmentedControl, Chip, ChipRow, Rating, Calendar, Link.
+Lists and layout: Screen, Card, ListSection, ListItem, DescriptionList, Divider, Collapsible, Carousel, PageControl, Timeline.
 Overlays: Sheet, Dialog, Toast.
 Feedback: Banner, ProgressBar, ProgressCircle, Meter, Spinner, EmptyState.
-Display: Text, Avatar, AvatarGroup, Badge, StatusDot, Glyph, Stat, CountUp, BarList, BarChart, Sparkline, MessageBubble, TypingIndicator.
+Display: Text, Avatar, AvatarGroup, Badge, StatusDot, Glyph, Stat, CountUp, BarList, BarChart, Sparkline, MessageBubble, TypingIndicator, ReadMore, Marquee.
 
 Every component looks the same on iOS, Android and the web, in PlankUI's own design. Only behaviour follows the platform: touch targets are at least 44 pt on iOS and 48 dp on Android, Android presses show its ripple, and the Android back button closes sheets and dialogs. Every control has screen-reader roles and labels.
 
