@@ -4,7 +4,8 @@ export {
 } from './theme';
 export { haptic, type HapticKind } from './haptics';
 export { Text } from './components/Text';
-export { Glyph, type GlyphName } from './components/Glyph';
+export { Glyph, GLYPHS, type GlyphName } from './components/Glyph';
+export * from './icons';
 export { Button } from './components/Button';
 export { Screen } from './components/Screen';
 export { NavBar, NavBarButton, NavBar as Header, type NavBarProps, type NavBarVariant, type NavBarButtonProps } from './components/NavBar';

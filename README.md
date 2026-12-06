@@ -9,7 +9,7 @@ Live demo and docs: [plankui.com/mobile](https://plankui.com/mobile)
 In an Expo app:
 
 ```bash
-npx expo install plankui-mobile react-native-safe-area-context expo-haptics
+npx expo install plankui-mobile react-native-safe-area-context react-native-svg expo-haptics
 ```
 
 ## Use
