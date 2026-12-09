@@ -86,6 +86,8 @@ export type Theme = {
   hit: number;
   /** Translucent accent for tinted buttons, selections and pills. */
   wash: (color?: string) => string;
+  /** A colour as text on its own wash: moved towards the ink until it passes 4.5:1. */
+  washInk: (color?: string) => string;
 };
 
 const Ctx = createContext<Theme | null>(null);
@@ -148,6 +150,7 @@ export function PlankProvider({ children, platform, scheme, theme = 'volt', acce
       font: { body: fonts?.body ?? (theme === 'terminal' ? MONO : undefined), display: fonts?.display ?? fonts?.body ?? (theme === 'terminal' ? MONO : undefined) },
       hit: os === 'android' ? 48 : 44,
       wash: (color = c.accent) => withAlpha(color, sc === 'dark' ? 0.24 : 0.12),
+      washInk: (color = c.accent) => readable(color, [c.surface, c.grouped, c.bg], c.ink, sc === 'dark' ? 0.24 : 0.12),
     };
   }, [os, sc, theme, accent, look, radius, fonts?.body, fonts?.display]);
   return (
@@ -242,6 +245,23 @@ const toHex = (v: number[]) => '#' + v.map((x) => Math.round(Math.max(0, Math.mi
 export function mix(a: string, b: string, amount: number) {
   const x = rgb(a), y = rgb(b);
   return toHex(x.map((v, i) => v + (y[i]! - v) * amount));
+}
+
+const lum = (hex: string) => {
+  const [r, g, b] = rgb(hex).map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+const contrast = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+/** `color` as text on a wash of itself over each ground: mixed towards `ink` in steps until every ground gives 4.5:1. */
+export function readable(color: string, grounds: string[], ink: string, alpha: number) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return color;
+  const hexGrounds = grounds.filter((g) => /^#[0-9a-f]{6}$/i.test(g));
+  for (let k = 0; k < 1; k += 0.1) {
+    const text = mix(color, ink, k);
+    if (hexGrounds.every((g) => contrast(text, mix(g, color, alpha)) >= 4.5)) return text;
+  }
+  return ink;
 }
 
 /** Lighten (+) or darken (-) a hex colour towards white or black. */
