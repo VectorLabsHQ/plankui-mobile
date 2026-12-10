@@ -8,7 +8,7 @@ export const THEMES = {
         "onAccent": "#ffffff"
       },
       "dark": {
-        "accent": "#377fff",
+        "accent": "#246bf6",
         "edge": "#1650c1",
         "onAccent": "#ffffff"
       }
@@ -96,7 +96,7 @@ export const THEMES = {
         "onAccent": "#ffffff"
       },
       "dark": {
-        "accent": "#4e835a",
+        "accent": "#4b8057",
         "edge": "#285232",
         "onAccent": "#ffffff"
       }
@@ -140,7 +140,7 @@ export const THEMES = {
         "onAccent": "#ffffff"
       },
       "dark": {
-        "accent": "#926df9",
+        "accent": "#815ae4",
         "edge": "#6343b3",
         "onAccent": "#ffffff"
       }
@@ -228,7 +228,7 @@ export const THEMES = {
         "onAccent": "#ffffff"
       },
       "dark": {
-        "accent": "#ea589b",
+        "accent": "#cd3d83",
         "edge": "#a8326b",
         "onAccent": "#ffffff"
       }
@@ -274,7 +274,7 @@ export const ACCENTS = {
       "onAccent": "#ffffff"
     },
     "dark": {
-      "accent": "#377fff",
+      "accent": "#246bf6",
       "edge": "#1650c1",
       "onAccent": "#ffffff"
     }
@@ -286,7 +286,7 @@ export const ACCENTS = {
       "onAccent": "#ffffff"
     },
     "dark": {
-      "accent": "#8e61fc",
+      "accent": "#8557f2",
       "edge": "#5f37b5",
       "onAccent": "#ffffff"
     }
@@ -298,7 +298,7 @@ export const ACCENTS = {
       "onAccent": "#ffffff"
     },
     "dark": {
-      "accent": "#00945a",
+      "accent": "#00884f",
       "edge": "#006133",
       "onAccent": "#ffffff"
     }
@@ -310,7 +310,7 @@ export const ACCENTS = {
       "onAccent": "#ffffff"
     },
     "dark": {
-      "accent": "#f65232",
+      "accent": "#dc3816",
       "edge": "#b12b0f",
       "onAccent": "#ffffff"
     }
@@ -322,7 +322,7 @@ export const ACCENTS = {
       "onAccent": "#ffffff"
     },
     "dark": {
-      "accent": "#eb3c67",
+      "accent": "#dd2c5b",
       "edge": "#a6113f",
       "onAccent": "#ffffff"
     }
@@ -348,7 +348,7 @@ export const STATUS = {
     "warning": "#d27d00"
   },
   "dark": {
-    "danger": "#f94841",
+    "danger": "#e02b2b",
     "success": "#3abd64",
     "warning": "#ed9600"
   }

@@ -33,7 +33,7 @@ export function SearchField({ value, onChangeText, placeholder = 'Search', onFoc
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
-          placeholderTextColor={t.c.muted}
+          placeholderTextColor={t.c.ink2}
           selectionColor={t.c.accent}
           cursorColor={t.c.accent}
           returnKeyType="search"
@@ -53,7 +53,7 @@ export function SearchField({ value, onChangeText, placeholder = 'Search', onFoc
       </View>
       {(focus || value) ? (
         <Pressable onPress={() => { onChangeText(''); Keyboard.dismiss(); }} accessibilityRole="button" hitSlop={8} style={{ height: 44, justifyContent: 'center' }}>
-          <Text style={{ color: t.c.accent }}>Cancel</Text>
+          <Text style={{ color: t.washInk() }}>Cancel</Text>
         </Pressable>
       ) : null}
     </View>

@@ -149,7 +149,7 @@ export type NavBarButtonProps = {
 export function NavBarButton({ icon, label, onPress, prominent, disabled, accessibilityLabel, back }: NavBarButtonProps) {
   const t = useTheme();
   const chip = useContext(Transparent);
-  const color = t.c.accent;
+  const color = t.washInk();
   const draw = (c: string) => (typeof icon === 'function' ? icon(c) : icon ? <Glyph name={icon} color={c} size={20} /> : null);
   const iconNode = draw(color);
   const onlyIcon = !!icon && !label;
@@ -194,7 +194,7 @@ export function NavBarButton({ icon, label, onPress, prominent, disabled, access
         <Text
           variant="body"
           weight={prominent ? '600' : '400'}
-          style={{ color: t.c.accent }}
+          style={{ color }}
           numberOfLines={1}
         >
           {label}

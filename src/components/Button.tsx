@@ -42,7 +42,7 @@ export function Button({
   const base = tone === 'danger' ? t.c.danger : t.c.accent;
   const height = { sm: 32, md: 44, lg: 52 }[size];
   const bg = variant === 'filled' ? base : variant === 'tinted' ? t.wash(base) : 'transparent';
-  const fg = variant === 'filled' ? t.c.onAccent : base;
+  const fg = variant !== 'filled' ? t.washInk(base) : tone === 'danger' ? '#ffffff' : t.c.onAccent;
   const off = disabled || loading;
   const slop = Math.max(0, (t.hit - height) / 2);
 

@@ -36,7 +36,7 @@ export function PasswordField({ kind = 'current', label = 'Password', ...rest }:
           hitSlop={6}
           style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 10, justifyContent: 'center', opacity: pressed ? 0.5 : 1 })}
         >
-          <Text variant="subhead" weight="600" style={{ color: t.c.accent }}>{shown ? 'Hide' : 'Show'}</Text>
+          <Text variant="subhead" weight="600" style={{ color: t.washInk() }}>{shown ? 'Hide' : 'Show'}</Text>
         </Pressable>
       }
     />

@@ -44,7 +44,7 @@ export function Chip({ label, selected, onPress, onRemove }: ChipProps) {
       })}
     >
       {null}
-      <Text variant="subhead" weight="500" style={{ color: selected ? (t.c.accent) : t.c.ink2 }} numberOfLines={1}>
+      <Text variant="subhead" weight="500" style={{ color: selected ? t.washInk() : t.c.ink2 }} numberOfLines={1}>
         {label}
       </Text>
       {onRemove ? <Glyph name="close" color={t.c.muted} size={11} /> : null}

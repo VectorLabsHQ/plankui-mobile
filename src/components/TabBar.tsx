@@ -48,7 +48,7 @@ export function TabBar({ items, value, onChange, floating, action }: TabBarProps
     >
       {items.map((it) => {
         const on = it.key === value;
-        const color = on ? t.c.accent : t.c.muted;
+        const color = on ? t.washInk() : t.c.muted;
         return (
           <Pressable
             key={it.key}
@@ -149,7 +149,7 @@ function FloatingTabBar({ items, value, onChange, action }: Omit<TabBarProps, 'f
       <View accessibilityRole="tablist" style={[shell, { flex: 1 }, { flexDirection: 'row', alignItems: 'center', padding: 4, gap: 0 }]}>
         {items.map((it) => {
           const on = it.key === value;
-          const color = on ? (t.c.accent) : t.c.ink;
+          const color = on ? t.washInk() : t.c.ink;
           return (
             <Pressable
               key={it.key}

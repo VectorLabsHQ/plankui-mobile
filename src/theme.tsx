@@ -86,7 +86,7 @@ export type Theme = {
   hit: number;
   /** Translucent accent for tinted buttons, selections and pills. */
   wash: (color?: string) => string;
-  /** A colour as text on its own wash: moved towards the ink until it passes 4.5:1. */
+  /** A colour as text, plain or on its own wash: moved towards the ink until it passes 4.5:1. Use it for every accent or status label. */
   washInk: (color?: string) => string;
 };
 
@@ -253,13 +253,13 @@ const lum = (hex: string) => {
 };
 const contrast = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
-/** `color` as text on a wash of itself over each ground: mixed towards `ink` in steps until every ground gives 4.5:1. */
+/** `color` as text on a wash of itself over each ground: mixed towards `ink` in steps until every ground gives 4.6:1 (4.5 plus room for a selected or tinted ground). */
 export function readable(color: string, grounds: string[], ink: string, alpha: number) {
   if (!/^#[0-9a-f]{6}$/i.test(color)) return color;
   const hexGrounds = grounds.filter((g) => /^#[0-9a-f]{6}$/i.test(g));
   for (let k = 0; k < 1; k += 0.1) {
     const text = mix(color, ink, k);
-    if (hexGrounds.every((g) => contrast(text, mix(g, color, alpha)) >= 4.5)) return text;
+    if (hexGrounds.every((g) => contrast(text, mix(g, color, alpha)) >= 4.6)) return text;
   }
   return ink;
 }

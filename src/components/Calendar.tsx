@@ -66,7 +66,7 @@ export function Calendar({ value, onChange, min, max, weekStartsOn = 1, locale }
       android_ripple={{ color: t.wash(t.c.ink), borderless: true, radius: 22 }}
       style={({ pressed }) => ({ width: t.hit, height: t.hit, alignItems: 'center', justifyContent: 'center', opacity: !on ? 0.3 : pressed && t.os !== 'android' ? 0.5 : 1 })}
     >
-      <Glyph name={dir < 0 ? 'chevron-left' : 'chevron-right'} color={t.c.accent} size={16} />
+      <Glyph name={dir < 0 ? 'chevron-left' : 'chevron-right'} color={t.washInk()} size={16} />
     </Pressable>
   );
   return (
@@ -113,7 +113,7 @@ export function Calendar({ value, onChange, min, max, weekStartsOn = 1, locale }
                 <Text
                   variant="callout"
                   weight={sel || isToday ? '600' : '400'}
-                  style={{ color: sel ? t.c.onAccent : off ? t.c.rule2 : !inMonth ? t.c.muted : isToday ? t.c.accent : t.c.ink, fontVariant: ['tabular-nums'], opacity: off ? 0.6 : 1 }}
+                  style={{ color: sel ? t.c.onAccent : off ? t.c.rule2 : !inMonth ? t.c.muted : isToday ? t.washInk() : t.c.ink, fontVariant: ['tabular-nums'], opacity: off ? 0.6 : 1 }}
                 >
                   {d.getDate()}
                 </Text>

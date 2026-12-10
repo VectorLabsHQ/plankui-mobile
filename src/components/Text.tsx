@@ -18,7 +18,7 @@ export function Text({ variant = 'body', tone = 'ink', weight, center, style, ..
       {...rest}
       style={[
         t.type[variant],
-        { color: t.c[tone] },
+        { color: tone === 'accent' || tone === 'danger' ? t.washInk(t.c[tone]) : t.c[tone] },
         (t.font.display && DISPLAY.has(variant) ? { fontFamily: t.font.display } : t.font.body ? { fontFamily: t.font.body } : null),
         DISPLAY.has(variant) && { letterSpacing: (t.type[variant].fontSize ?? 17) * -0.015 },
         weight && { fontWeight: weight },

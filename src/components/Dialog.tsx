@@ -33,7 +33,7 @@ export function Dialog({ open, onClose, title, message, buttons }: DialogProps) 
     onClose();
     b.onPress?.();
   };
-  const color = (b: DialogButton) => (b.style === 'destructive' ? t.c.danger : t.c.accent);
+  const color = (b: DialogButton) => t.washInk(b.style === 'destructive' ? t.c.danger : t.c.accent);
   const cancel = buttons.find((b) => b.style === 'cancel');
 
   return (

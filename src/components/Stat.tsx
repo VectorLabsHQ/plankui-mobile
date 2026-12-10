@@ -16,7 +16,7 @@ export type StatProps = {
 export function Stat({ label, value, change, tone, caption }: StatProps) {
   const t = useTheme();
   const tn = tone ?? (change?.trim().startsWith('-') || change?.trim().startsWith('−') ? 'danger' : 'success');
-  const color = tn === 'muted' ? t.c.muted : t.c[tn];
+  const color = tn === 'muted' ? t.c.muted : t.washInk(t.c[tn]);
   return (
     <Card>
       <View accessible accessibilityLabel={[label, value, change, caption].filter(Boolean).join(', ')} style={{ gap: 4 }}>

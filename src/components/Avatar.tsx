@@ -14,7 +14,7 @@ export function Avatar({ name, uri, size = 40 }: AvatarProps) {
   if (uri) return <Image source={{ uri }} style={box} accessibilityLabel={name} />;
   return (
     <View style={[box, { backgroundColor: t.wash(hue), alignItems: 'center', justifyContent: 'center' }]} accessibilityLabel={name} accessibilityRole="image">
-      <Text style={{ fontSize: size * 0.4, fontWeight: '600', color: hue }} allowFontScaling={false}>
+      <Text style={{ fontSize: size * 0.4, fontWeight: '600', color: t.washInk(hue) }} allowFontScaling={false}>
         {initials}
       </Text>
     </View>

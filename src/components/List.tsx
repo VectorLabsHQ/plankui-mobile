@@ -72,7 +72,7 @@ export function ListItem({ title, subtitle, left, right, value, onPress, chevron
     <>
       {left ? <View style={{ minWidth: LEAD, alignItems: 'center' }}>{left}</View> : null}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="body" style={destructive ? { color: t.c.danger } : null} numberOfLines={1}>
+        <Text variant="body" style={destructive ? { color: t.washInk(t.c.danger) } : null} numberOfLines={1}>
           {title}
         </Text>
         {subtitle ? (
@@ -83,7 +83,7 @@ export function ListItem({ title, subtitle, left, right, value, onPress, chevron
       </View>
       {value ? <Text tone="muted" numberOfLines={1}>{value}</Text> : null}
       {right}
-      {selected ? <Glyph name="check" color={t.c.accent} size={18} /> : null}
+      {selected ? <Glyph name="check" color={t.washInk()} size={18} /> : null}
       {showChevron ? <Glyph name="chevron-right" color={t.c.muted} size={14} /> : null}
     </>
   );

@@ -122,7 +122,7 @@ export function ToastProvider({ children, bottomOffset = 0 }: ToastProviderProps
                 accessibilityRole="button"
                 style={{ minHeight: t.hit, paddingHorizontal: 10, justifyContent: 'center', marginLeft: 0 }}
               >
-                <Text variant="subhead" weight="600" style={{ color: t.c.accent }}>
+                <Text variant="subhead" weight="600" style={{ color: t.washInk() }}>
                   {toast.action.label}
                 </Text>
               </Pressable>

@@ -26,7 +26,7 @@ export function Banner({ title, message, tone = 'info', action, onDismiss }: Ban
         gap: 12,
         padding: 14,
         borderRadius: t.look.r(14),
-        backgroundColor: withAlpha(color, t.scheme === 'dark' ? 0.18 : 0.1),
+        backgroundColor: withAlpha(color, t.scheme === 'dark' ? 0.14 : 0.1),
         borderWidth: brutal ? 2 : t.look.name === 'flat' ? 1 : 0,
         borderColor: brutal ? t.c.ink : withAlpha(color, 0.35),
         ...(brutal ? { boxShadow: `3px 3px 0 0 ${t.c.ink}` } : null),
@@ -38,7 +38,7 @@ export function Banner({ title, message, tone = 'info', action, onDismiss }: Ban
         {message ? <Text variant="subhead" tone="ink2">{message}</Text> : null}
         {action ? (
           <View style={{ marginTop: 6 }}>
-            <Button size="sm" variant="tinted" tone={tone === 'danger' ? 'danger' : 'accent'} onPress={action.onPress}>
+            <Button size="sm" variant="outline" tone={tone === 'danger' ? 'danger' : 'accent'} onPress={action.onPress}>
               {action.label}
             </Button>
           </View>

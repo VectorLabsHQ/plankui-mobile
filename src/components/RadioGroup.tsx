@@ -47,7 +47,7 @@ export function RadioGroup({ options, value, onChange, accessibilityLabel }: Rad
               <Text>{o.label}</Text>
               {o.description ? <Text variant="subhead" tone="muted">{o.description}</Text> : null}
             </View>
-            {on ? <Glyph name="check" color={t.c.accent} size={18} /> : null}
+            {on ? <Glyph name="check" color={t.washInk()} size={18} /> : null}
           </Pressable>
         );
       })}

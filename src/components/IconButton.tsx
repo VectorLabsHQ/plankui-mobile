@@ -21,7 +21,7 @@ export function IconButton({ icon, accessibilityLabel, onPress, variant = 'tinte
   const d = { sm: 32, md: 40, lg: 52 }[size];
   const glyph = { sm: 14, md: 16, lg: 20 }[size];
   const brutal = t.look.name === 'brutal';
-  const fg = variant === 'filled' ? t.c.onAccent : variant === 'plain' || variant === 'outline' ? t.c.ink : t.c.accent;
+  const fg = variant === 'filled' ? t.c.onAccent : variant === 'plain' || variant === 'outline' ? t.c.ink : t.washInk();
   const bg = variant === 'filled' ? t.c.accent : variant === 'tinted' ? t.wash() : 'transparent';
   const slop = Math.max(0, (t.hit - d) / 2);
   return (

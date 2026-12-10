@@ -25,7 +25,7 @@ export function Link({ children, href, onPress, variant }: LinkProps) {
       onPressIn={() => setDown(true)}
       onPressOut={() => setDown(false)}
       suppressHighlighting
-      style={{ color: t.c.accent, fontWeight: '500', textDecorationLine: down ? 'underline' : 'none', opacity: down ? 0.7 : 1 }}
+      style={{ color: t.washInk(), fontWeight: '500', textDecorationLine: down ? 'underline' : 'none', opacity: down ? 0.7 : 1 }}
     >
       {children}
     </Text>

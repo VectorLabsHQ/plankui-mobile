@@ -51,7 +51,7 @@ export function ReadMore({ children, lines = 3, moreLabel = 'Read more', lessLab
           accessibilityState={{ expanded: open }}
           hitSlop={12}
         >
-          <Text variant="subhead" weight="500" style={{ color: t.c.accent }}>{open ? lessLabel : moreLabel}</Text>
+          <Text variant="subhead" weight="500" style={{ color: t.washInk() }}>{open ? lessLabel : moreLabel}</Text>
         </Pressable>
       ) : null}
     </View>
