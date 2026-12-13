@@ -1,0 +1,7 @@
+{
+  "main": "../lib/screens/index.js",
+  "module": "../lib/screens/index.js",
+  "types": "../lib/screens/index.d.ts",
+  "react-native": "../src/screens/index.ts",
+  "sideEffects": false
+}

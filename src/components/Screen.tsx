@@ -1,9 +1,9 @@
 'use no memo'; // Animated values are mutated outside render; React Compiler memoisation freezes them.
-import { isValidElement, useRef, type ReactNode } from 'react';
+import { isValidElement, useRef, useState, type ReactNode } from 'react';
 import { Animated, KeyboardAvoidingView, Platform, RefreshControl, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ND, useTheme } from '../theme';
-import { BigTitle, hasBigTitle, ScrollY, type NavBarProps } from './NavBar';
+import { BigTitle, hasBigTitle, hasTitleRow, ScrollY, TitleRow, type NavBarProps } from './NavBar';
 import { SearchField } from './SearchField';
 
 export type ScreenProps = {
@@ -35,17 +35,21 @@ export function Screen({ children, header, footer, scroll = true, grouped, onRef
   const bar = isValidElement<NavBarProps>(header) ? header.props : null;
   const overlay = bar?.variant === 'transparent';
   const big = hasBigTitle(bar?.variant);
+  // The bar's buttons share the big title's row: the bar lies over the top of the content (see hasTitleRow).
+  const row = hasTitleRow(bar);
+  const [rightWidth, setRightWidth] = useState(0);
   // A floating <TabBar> sits over the content, so the content scrolls under it and ends clear of it.
   const floating = isValidElement<{ floating?: boolean }>(footer) && !!footer.props.floating;
   const bg = grouped ? t.c.grouped : t.c.bg;
-  const pad = [{ padding: padded ? 16 : 0, paddingTop: big ? 0 : padded ? 16 : 0, paddingBottom: (footer && !floating ? 0 : insets.bottom) + (padded ? 24 : 0) + (floating ? 88 : 0), gap: 16 }, contentStyle];
+  const pad = [{ padding: padded ? 16 : 0, paddingTop: row ? insets.top + 2 /* centres the 41 pt title on the 44 pt bar */ : big ? 0 : padded ? 16 : 0, paddingBottom: (footer && !floating ? 0 : insets.bottom) + (padded ? 24 : 0) + (floating ? 88 : 0), gap: 16 }, contentStyle];
   const inset = padded ? null : { paddingHorizontal: 16 };
 
   const top = (
     <>
       {big && bar ? (
         <View style={inset}>
-          <BigTitle title={bar.title} subtitle={bar.subtitle} variant={bar.variant} />
+          {/* The buttons end a few points nearer the screen edge than the title does, so that much of their width is already clear. */}
+          <BigTitle title={bar.title} subtitle={bar.subtitle} variant={bar.variant} reserve={row && bar.right ? Math.max(0, rightWidth - 4) : 0} />
         </View>
       ) : null}
       {bar?.variant === 'search' && bar.search ? (
@@ -58,8 +62,9 @@ export function Screen({ children, header, footer, scroll = true, grouped, onRef
 
   return (
     <ScrollY.Provider value={y}>
+      <TitleRow.Provider value={setRightWidth}>
       <View style={{ flex: 1, backgroundColor: bg, paddingTop: header ? 0 : insets.top }}>
-        {header && !overlay ? header : null}
+        {header && !overlay && !row ? header : null}
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           {scroll ? (
             <Animated.ScrollView
@@ -88,8 +93,9 @@ export function Screen({ children, header, footer, scroll = true, grouped, onRef
           {floating ? <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }}>{footer}</View> : footer}
         </KeyboardAvoidingView>
         {/* a transparent bar floats over the content (cover images run under it) */}
-        {overlay ? <View style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>{header}</View> : null}
+        {overlay || row ? <View pointerEvents={row ? 'box-none' : undefined} style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>{header}</View> : null}
       </View>
+      </TitleRow.Provider>
     </ScrollY.Provider>
   );
 }

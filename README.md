@@ -67,7 +67,13 @@ Every component looks the same on iOS, Android and the web, in PlankUI's own des
 
 ## Screens
 
-Nine ready-made screens built from these components, each with its code and a prompt for your agent: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall and empty states. See [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
+Nine ready-made screens built from these components ship in the package: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall and empty states. Each has its code and a prompt for your agent at [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
+
+```tsx
+import { SettingsScreen } from 'plankui-mobile/screens';
+```
+
+They draw icons from `@plankui/icons-native`, so install it first. To change one, copy its file from `node_modules/plankui-mobile/src/screens` into your app.
 
 ## For AI agents
 

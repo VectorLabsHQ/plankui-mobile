@@ -45,6 +45,17 @@ const Transparent = createContext<Animated.AnimatedInterpolation<number> | null>
 /** Variants whose big title lives in the scroll content (drawn by <Screen>). */
 export const hasBigTitle = (v?: NavBarVariant) => v === 'large' || v === 'medium' || v === 'search';
 
+/**
+ * A big-title bar with nothing on its leading side (the root of a tab): its trailing buttons sit on the big
+ * title's own row, with no empty bar row above it. The bar lies over the top of the content, see-through
+ * until the page scrolls, then fills in and shows the small title.
+ */
+export const hasTitleRow = (p?: Pick<NavBarProps, 'variant' | 'onBack' | 'left' | 'accessory'> | null) =>
+  !!p && hasBigTitle(p.variant) && !p.onBack && !p.left && !p.accessory;
+
+/** Set by <Screen>: takes the width of the trailing buttons, so a long big title stops short of them. */
+export const TitleRow = createContext<((width: number) => void) | null>(null);
+
 export function NavBar({ title, subtitle, variant = 'standard', onBack, backLabel = 'Back', left, right, accessory, grouped }: NavBarProps) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
@@ -53,13 +64,19 @@ export function NavBar({ title, subtitle, variant = 'standard', onBack, backLabe
   const clear = variant === 'transparent';
   const big = hasBigTitle(variant);
   const bg = grouped ? t.c.grouped : t.c.bg;
+  // Only inside a <Screen>: on its own, the bar has no big title under it to share a row with.
+  const reportRight = useContext(TitleRow);
+  const row = !!reportRight && hasTitleRow({ variant, onBack, left, accessory });
 
   // When the bar's own title shows: always, or once the big title / cover has scrolled under the bar.
-  const titleIn = big ? y.interpolate({ inputRange: [28, 44], outputRange: [0, 1], extrapolate: 'clamp' })
+  const titleIn = row ? y.interpolate({ inputRange: [20, 36], outputRange: [0, 1], extrapolate: 'clamp' })
+    : big ? y.interpolate({ inputRange: [28, 44], outputRange: [0, 1], extrapolate: 'clamp' })
     : clear ? y.interpolate({ inputRange: [140, 180], outputRange: [0, 1], extrapolate: 'clamp' })
     : 1;
   // A hairline once content is under the bar.
-  const scrolled = y.interpolate({ inputRange: big ? [40, 52] : clear ? [150, 190] : [0, 8], outputRange: [0, 1], extrapolate: 'clamp' });
+  const scrolled = y.interpolate({ inputRange: row ? [24, 36] : big ? [40, 52] : clear ? [150, 190] : [0, 8], outputRange: [0, 1], extrapolate: 'clamp' });
+  // On the title's row the bar starts see-through and covers the big title as it scrolls away.
+  const fill = y.interpolate({ inputRange: [4, 24], outputRange: [0, 1], extrapolate: 'clamp' });
 
   const centred = true;
   const top = variant === 'modal' ? 0 : insets.top; // iOS modals are page sheets: no status bar inset
@@ -88,22 +105,30 @@ export function NavBar({ title, subtitle, variant = 'standard', onBack, backLabe
   );
 
   const height = 44;
+  // On the title's row only the buttons take touches, so a drag that starts on the big title still scrolls the page.
+  const through = row ? ('box-none' as const) : undefined;
+  const none = row ? ('none' as const) : undefined;
 
   return (
     <Transparent.Provider value={clear ? scrolled : null}>
-      <View style={{ paddingTop: top, zIndex: 10 }}>
+      <View pointerEvents={through} style={{ paddingTop: top, zIndex: 10 }}>
         {/* ground: solid, or fading in over a cover */}
-        <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: bg, opacity: clear ? scrolled : 1 }} />
-        {null}
-        <View style={{ height, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8 }}>
+        <Animated.View pointerEvents={none} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: bg, opacity: row ? fill : clear ? scrolled : 1 }} />
+        {/* the status bar area stays solid, so nothing scrolls behind the clock */}
+        {row ? <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: top, backgroundColor: bg }} /> : null}
+        {/* 4 pt at the sides (2 on Android, where the target is 48): an icon button is a full-size target with its 20 pt icon in the middle, so the icon's edge
+            lands on the 16 pt content margin, in line with the title and fields below. Over a cover the chips keep 8. */}
+        <View pointerEvents={through} style={{ height, flexDirection: 'row', alignItems: 'center', paddingHorizontal: clear ? 8 : 16 - (t.hit - 20) / 2 }}>
           {centred ? (
             <>
-              <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+              <View pointerEvents={through} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
                 {back}
                 {left}
               </View>
-              {titleBlock}
-              <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' }}>{right}</View>
+              <View pointerEvents={none} style={{ flexShrink: 1 }}>{titleBlock}</View>
+              <View pointerEvents={through} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' }}>
+                <View pointerEvents={through} style={{ flexDirection: 'row', alignItems: 'center' }} onLayout={row ? (e) => reportRight?.(e.nativeEvent.layout.width) : undefined}>{right}</View>
+              </View>
             </>
           ) : (
             <>
@@ -115,17 +140,17 @@ export function NavBar({ title, subtitle, variant = 'standard', onBack, backLabe
           )}
         </View>
         {accessory ? <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>{accessory}</View> : null}
-        {<Animated.View style={{ height: 0.5, backgroundColor: t.c.rule, opacity: accessory ? 1 : scrolled }} />}
+        {<Animated.View pointerEvents={none} style={{ height: 0.5, backgroundColor: t.c.rule, opacity: accessory ? 1 : scrolled }} />}
       </View>
     </Transparent.Provider>
   );
 }
 
 /** Drawn by <Screen> as the first thing in the scroll view for large, medium and search bars. */
-export function BigTitle({ title, subtitle, variant }: { title: string; subtitle?: string; variant?: NavBarVariant }) {
+export function BigTitle({ title, subtitle, reserve = 0 }: { title: string; subtitle?: string; variant?: NavBarVariant; /** Width kept free at the end for the bar's buttons on this row. */ reserve?: number }) {
   return (
     <View style={{ paddingTop: 0, gap: 2 }}>
-      <Text variant="largeTitle" accessibilityRole="header">
+      <Text variant="largeTitle" accessibilityRole="header" style={reserve ? { paddingRight: reserve } : undefined}>
         {title}
       </Text>
       {subtitle ? <Text variant="subhead" tone="muted">{subtitle}</Text> : null}
@@ -171,7 +196,9 @@ export function NavBarButton({ icon, label, onPress, prominent, disabled, access
       style={({ pressed }) => ({
         minWidth: t.hit,
         height: t.hit,
-        paddingHorizontal: onlyIcon ? 0 : 8,
+        paddingHorizontal: onlyIcon ? 0 : (t.hit - 20) / 2, // with the bar's side padding, text starts on the 16 pt margin
+        // The chevron is drawn about 7 pt inside its 20 pt box, so the box starts at 8 for the stroke to sit on the margin.
+        ...(back && !onlyIcon ? { paddingLeft: 4 } : null),
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: back && !chip ? 'flex-start' : 'center',
