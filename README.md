@@ -2,7 +2,7 @@
 
 React Native components that draw Apple's patterns on an iPhone and Material 3 on Android, from the same code. Same six themes and five styles as [PlankUI](https://plankui.com). Runs on the web too, through React Native Web.
 
-Live demo and docs: [plankui.com/mobile](https://plankui.com/mobile)
+Live demo: [plankui.com/mobile/live](https://plankui.com/mobile/live). Docs: [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
 
 ## Install
 
@@ -65,9 +65,25 @@ Display: Text, Avatar, AvatarGroup, Badge, StatusDot, Glyph, Stat, CountUp, BarL
 
 Every component looks the same on iOS, Android and the web, in PlankUI's own design. Only behaviour follows the platform: touch targets are at least 44 pt on iOS and 48 dp on Android, Android presses show its ripple, and the Android back button closes sheets and dialogs. Every control has screen-reader roles and labels.
 
+## Screens
+
+Nine ready-made screens built from these components, each with its code and a prompt for your agent: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall and empty states. See [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
+
 ## For AI agents
 
-Paste this with the screens you want:
+The PlankUI MCP server gives your agent every component's props and usage, the screens' code and the setup:
+
+```bash
+claude mcp add plankui -- npx -y @plankui/mcp
+```
+
+The `plankui-mobile` skill teaches any agent (Claude Code, Codex, Cursor and others) how to build with it:
+
+```bash
+npx skills add VectorLabsHQ/plankui
+```
+
+Or paste this with the screens you want:
 
 > Build this app's screens with PlankUI Mobile (plankui-mobile). Wrap the app in PlankProvider and ToastProvider. Every page is a Screen with a NavBar: variant "large" for tab roots, "standard" for pushed screens, "modal" inside sheets. Settings and forms use ListSection with ListItem, Switch and TextField. Use Sheet instead of a custom modal, Toast to confirm, Dialog only before something destructive. Never hard-code colours, radii or sizes: read them from useTheme().
 
