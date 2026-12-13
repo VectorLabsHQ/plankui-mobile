@@ -1,4 +1,5 @@
-// Small icons inside the components, drawn from PlankUI Icons (../icons.tsx), the same set as the web.
+// Small icons inside the components, from PlankUI Icons (../icons.tsx holds just these). Apps take their own
+// icons from @plankui/icons-native.
 import { Icon, type IconName } from '../icons';
 
 // Older glyph names, kept so existing code still works.
@@ -6,7 +7,7 @@ const ALIAS = { close: 'x', alert: 'alert-circle', 'circle-check': 'check-circle
 
 export type GlyphName = IconName | keyof typeof ALIAS;
 
-/** The glyphs the components use, for galleries and docs. Any PlankUI icon name works too. */
+/** The glyphs the components use, for galleries and docs. */
 export const GLYPHS: GlyphName[] = [
   'chevron-right', 'chevron-left', 'chevron-up', 'chevron-down', 'arrow-left', 'arrow-right',
   'check', 'close', 'plus', 'minus', 'search', 'more', 'more-vertical', 'menu', 'filter', 'grid',

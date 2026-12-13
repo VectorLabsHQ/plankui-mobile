@@ -12,6 +12,18 @@ In an Expo app:
 npx expo install plankui-mobile react-native-safe-area-context react-native-svg expo-haptics
 ```
 
+Icons are a separate, optional package: `plankui-mobile` carries only the few glyphs its own components draw. For your own icons add [PlankUI Icons](https://plankui.com/docs/icons), 6,039 of them with the same names as on the web:
+
+```bash
+npx expo install @plankui/icons-native
+```
+
+```tsx
+import HeartIcon from '@plankui/icons-native/icons/heart';
+
+<HeartIcon size={22} color="#18181b" />
+```
+
 ## Use
 
 ```tsx
