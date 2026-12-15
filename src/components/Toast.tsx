@@ -101,7 +101,7 @@ export function ToastProvider({ children, bottomOffset = 0 }: ToastProviderProps
               ...(t.look.card),
               borderRadius: t.look.r(22),
               backgroundColor: t.look.name === 'glass' ? (t.look.card.backgroundColor as string) : t.c.surface,
-              ...(t.look.card.borderWidth ? null : { borderWidth: 0.5, borderColor: t.c.rule }),
+              ...(t.look.card.borderWidth || t.look.name === 'flat' ? null : { borderWidth: 0.5, borderColor: t.c.rule }),
               shadowColor: '#000',
               shadowOpacity: 0.15,
               shadowRadius: 16,

@@ -12,7 +12,7 @@ export type CardProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** A surface in the current look: soft shadow, flat outline, glass, keycap edge or brutal block. */
+/** A surface in the current look: soft shadow, flat grey, glass, keycap edge or brutal block. */
 export function Card({ children, onPress, accessibilityLabel, padded = true, style }: CardProps) {
   const t = useTheme();
   const base = [t.look.card, { borderRadius: t.look.r(14), padding: padded ? 16 : 0, gap: 8 }, style];

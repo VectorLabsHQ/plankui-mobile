@@ -27,8 +27,8 @@ export function Banner({ title, message, tone = 'info', action, onDismiss }: Ban
         padding: 14,
         borderRadius: t.look.r(14),
         backgroundColor: withAlpha(color, t.scheme === 'dark' ? 0.14 : 0.1),
-        borderWidth: brutal ? 2 : t.look.name === 'flat' ? 1 : 0,
-        borderColor: brutal ? t.c.ink : withAlpha(color, 0.35),
+        borderWidth: brutal ? 2 : 0,
+        borderColor: t.c.ink,
         ...(brutal ? { boxShadow: `3px 3px 0 0 ${t.c.ink}` } : null),
       }}
     >

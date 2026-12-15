@@ -37,9 +37,9 @@ export function Chip({ label, selected, onPress, onRemove }: ChipProps) {
         gap: 6,
         overflow: 'hidden',
         borderRadius: t.look.r(16),
-        borderWidth: brutal ? 2 : selected ? 0 : 1,
+        borderWidth: brutal ? 2 : selected || t.look.name === 'flat' ? 0 : 1,
         borderColor: brutal ? t.c.ink : t.c.rule2,
-        backgroundColor: selected ? t.wash() : t.look.name === 'glass' ? (t.look.card.backgroundColor as string) : 'transparent',
+        backgroundColor: selected ? t.wash() : t.look.name === 'glass' ? (t.look.card.backgroundColor as string) : t.look.name === 'flat' ? (t.look.field.backgroundColor as string) : 'transparent',
         opacity: pressed && !ripple ? 0.6 : 1,
       })}
     >

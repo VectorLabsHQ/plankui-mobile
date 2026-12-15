@@ -138,7 +138,7 @@ function FloatingTabBar({ items, value, onChange, action }: Omit<TabBarProps, 'f
     height: H,
     borderRadius: H / 2,
     borderWidth: t.look.name === 'brutal' ? 2 : 1,
-    borderColor: t.look.name === 'brutal' ? t.c.ink : t.c.rule2,
+    borderColor: t.look.name === 'brutal' ? t.c.ink : t.look.name === 'flat' ? 'transparent' : t.c.rule2,
     backgroundColor: withAlpha(t.c.surface, dark ? 0.72 : 0.78),
     boxShadow: `0 10px 30px -10px rgba(0,0,0,${dark ? 0.6 : 0.22})`,
     // web: real glass behind the capsule (native shows the translucent fill)

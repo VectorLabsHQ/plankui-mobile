@@ -140,17 +140,20 @@ export function PlankProvider({ children, platform, scheme, theme = 'volt', acce
       c.grouped = mix(c.grouped, c.accent, sc === 'dark' ? 0.16 : 0.1);
       c.bg = mix(c.bg, c.accent, sc === 'dark' ? 0.1 : 0.05);
     }
+    // Flat has no edges, so tone must part a card from the page: grey cards on a white page (in dark, surface is already lighter).
+    const flatCard = sc === 'dark' ? c.surface : c.grouped;
+    if (look === 'flat') c.grouped = c.bg;
     return {
       os,
       scheme: sc,
       theme,
       c,
-      look: makeLook(look, c, sc, radius),
+      look: makeLook(look, c, sc, radius, flatCard),
       type: typeScale,
       font: { body: fonts?.body ?? (theme === 'terminal' ? MONO : undefined), display: fonts?.display ?? fonts?.body ?? (theme === 'terminal' ? MONO : undefined) },
       hit: os === 'android' ? 48 : 44,
       wash: (color = c.accent) => withAlpha(color, sc === 'dark' ? 0.24 : 0.12),
-      washInk: (color = c.accent) => readable(color, [c.surface, c.grouped, c.bg], c.ink, sc === 'dark' ? 0.24 : 0.12),
+      washInk: (color = c.accent) => readable(color, [c.surface, flatCard, c.grouped, c.bg], c.ink, sc === 'dark' ? 0.24 : 0.12),
     };
   }, [os, sc, theme, accent, look, radius, fonts?.body, fonts?.display]);
   return (
@@ -160,7 +163,7 @@ export function PlankProvider({ children, platform, scheme, theme = 'volt', acce
   );
 }
 
-function makeLook(name: LookName, c: Colors, sc: Scheme, radius: number): Look {
+function makeLook(name: LookName, c: Colors, sc: Scheme, radius: number, flatCard: string): Look {
   const k = name === 'brutal' ? radius * 0.5 : radius;
   const r = (n: number) => Math.round(n * k);
   const dark = sc === 'dark';
@@ -168,10 +171,10 @@ function makeLook(name: LookName, c: Colors, sc: Scheme, radius: number): Look {
     case 'flat':
       return {
         name, r,
-        card: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.rule2 },
-        field: { backgroundColor: c.field, borderWidth: 1, borderColor: c.edge },
+        card: { backgroundColor: flatCard },
+        field: { backgroundColor: withAlpha(c.ink, dark ? 0.1 : 0.06), borderWidth: 1, borderColor: 'transparent' }, // see-through, so it shows on the page and on a card
         button: () => ({}),
-        thumb: { backgroundColor: dark ? c.rule2 : c.bg, borderWidth: 1, borderColor: c.rule2 },
+        thumb: { backgroundColor: dark ? mix(c.rule2, c.edge, 0.5) : c.bg },
       };
     case 'glass': {
       const edge = dark ? 'rgba(255,255,255,0.13)' : 'rgba(255,255,255,0.7)';
