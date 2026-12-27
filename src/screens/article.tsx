@@ -30,9 +30,9 @@ export default function Article() {
       <View style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row' }}><Badge tone="neutral">Typography</Badge></View>
         <Text variant="title" accessibilityRole="header">Type that fits a thumb</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Avatar name="Ana Kovač" size={36} />
-          <View style={{ gap: 2 }}>
+          <View style={{ gap: 4 }}>
             <Text variant="subhead" weight="600">Ana Kovač</Text>
             <Text variant="footnote" tone="muted">12 March 2026 · 5 min read</Text>
           </View>

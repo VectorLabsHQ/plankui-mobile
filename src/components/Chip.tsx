@@ -24,7 +24,7 @@ export function Chip({ label, selected, onPress, onRemove }: ChipProps) {
         (onPress ?? onRemove)?.();
       }}
       accessibilityRole={onPress ? 'checkbox' : 'button'}
-      accessibilityState={onPress ? { checked: !!selected } : undefined}
+      aria-checked={onPress ? !!selected : undefined}
       accessibilityLabel={onRemove && !onPress ? `Remove ${label}` : label}
       hitSlop={{ top: 6, bottom: 6 }}
       android_ripple={{ color: t.wash(t.c.ink) }}
@@ -34,7 +34,7 @@ export function Chip({ label, selected, onPress, onRemove }: ChipProps) {
         paddingRight: onRemove ? 8 : 12,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 6,
+        gap: 8,
         overflow: 'hidden',
         borderRadius: t.look.r(16),
         borderWidth: brutal ? 2 : selected || t.look.name === 'flat' ? 0 : 1,

@@ -58,8 +58,8 @@ export function TabBar({ items, value, onChange, floating, action }: TabBarProps
             }}
             accessibilityRole="tab"
             accessibilityLabel={it.badge ? `${it.label}, ${typeof it.badge === 'number' ? `${it.badge} new` : 'new'}` : it.label}
-            accessibilityState={{ selected: on }}
-            style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: 49, gap: 2, paddingTop: 6, paddingBottom: 2 }}
+            aria-selected={on}
+            style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: 49, gap: 0, paddingTop: 4, paddingBottom: 4 }}
           >
             <View
               style={{
@@ -88,7 +88,7 @@ export function TabBar({ items, value, onChange, floating, action }: TabBarProps
                   }}
                 >
                   {typeof it.badge === 'number' ? (
-                    <Text style={{ fontSize: 11, lineHeight: 14, color: '#fff', fontWeight: '600' }} allowFontScaling={false}>
+                    <Text style={{ fontSize: 12, lineHeight: 16, color: '#fff', fontWeight: '600' }} allowFontScaling={false}>
                       {it.badge > 99 ? '99+' : it.badge}
                     </Text>
                   ) : null}
@@ -109,6 +109,7 @@ export function TabBar({ items, value, onChange, floating, action }: TabBarProps
   );
 }
 
+// Tab labels stay at 10 pt, the size iOS and Android use in their own bars.
 function Dot({ badge, top, left }: { badge: TabItem['badge']; top: number; left: number }) {
   const t = useTheme();
   if (!badge) return null;
@@ -116,7 +117,7 @@ function Dot({ badge, top, left }: { badge: TabItem['badge']; top: number; left:
   return (
     <View style={{ position: 'absolute', top, left, minWidth: n ? 16 : 8, height: n ? 16 : 8, paddingHorizontal: n ? 4 : 0, borderRadius: 8, backgroundColor: t.c.danger, alignItems: 'center', justifyContent: 'center' }}>
       {n ? (
-        <Text style={{ fontSize: 11, lineHeight: 14, color: '#fff', fontWeight: '600' }} allowFontScaling={false}>
+        <Text style={{ fontSize: 12, lineHeight: 16, color: '#fff', fontWeight: '600' }} allowFontScaling={false}>
           {(badge as number) > 99 ? '99+' : badge}
         </Text>
       ) : null}
@@ -145,7 +146,7 @@ function FloatingTabBar({ items, value, onChange, action }: Omit<TabBarProps, 'f
     ...(({ backdropFilter: 'blur(20px) saturate(180%)', WebkitBackdropFilter: 'blur(20px) saturate(180%)' } as object)),
   };
   return (
-    <View pointerEvents="box-none" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 16, paddingBottom: Math.max(insets.bottom, 16) }}>
+    <View pointerEvents="box-none" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 16, paddingBottom: Math.max(insets.bottom, 16) }}>
       <View accessibilityRole="tablist" style={[shell, { flex: 1 }, { flexDirection: 'row', alignItems: 'center', padding: 4, gap: 0 }]}>
         {items.map((it) => {
           const on = it.key === value;
@@ -159,7 +160,7 @@ function FloatingTabBar({ items, value, onChange, action }: Omit<TabBarProps, 'f
               }}
               accessibilityRole="tab"
               accessibilityLabel={it.badge ? `${it.label}, ${typeof it.badge === 'number' ? `${it.badge} new` : 'new'}` : it.label}
-              accessibilityState={{ selected: on }}
+              aria-selected={on}
               style={({ pressed }) => ({
                 ...({ flex: 1 }),
                 height: H - 10,
@@ -169,7 +170,7 @@ function FloatingTabBar({ items, value, onChange, action }: Omit<TabBarProps, 'f
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 1,
+                gap: 0,
                 backgroundColor: on ? (t.c.fill) : pressed ? t.wash(t.c.ink) : 'transparent',
               })}
             >

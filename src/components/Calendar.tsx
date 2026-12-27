@@ -88,7 +88,7 @@ export function Calendar({ value, onChange, min, max, weekStartsOn = 1, locale }
           const sel = same(d, value);
           const isToday = same(d, today);
           return (
-            <View key={d.toISOString()} style={{ width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 2 }}>
+            <View key={d.toISOString()} style={{ width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 4 }}>
               <Pressable
                 onPress={() => {
                   haptic('select');
@@ -98,7 +98,7 @@ export function Calendar({ value, onChange, min, max, weekStartsOn = 1, locale }
                 disabled={!!off}
                 accessibilityRole="button"
                 accessibilityLabel={d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }) + (isToday ? ', today' : '')}
-                accessibilityState={{ selected: sel, disabled: !!off }}
+                aria-selected={sel} aria-disabled={!!off}
                 style={({ pressed }) => ({
                   width: 40,
                   height: 40,

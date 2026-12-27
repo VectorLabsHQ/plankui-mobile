@@ -25,7 +25,7 @@ export function Checkbox({ checked, onChange, label, description, disabled }: Ch
       }}
       disabled={disabled}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked, disabled: !!disabled }}
+      aria-checked={checked} aria-disabled={!!disabled}
       accessibilityLabel={label}
       hitSlop={label ? 0 : (t.hit - size) / 2}
       style={{ flexDirection: 'row', alignItems: label ? 'flex-start' : 'center', gap: 12, minHeight: label ? t.hit : undefined, paddingVertical: label ? (t.hit - size) / 2 - 2 : 0, opacity: disabled ? 0.4 : 1 }}
@@ -46,7 +46,7 @@ export function Checkbox({ checked, onChange, label, description, disabled }: Ch
         {checked ? <Glyph name="check" color={t.c.onAccent} size={size * 0.7} /> : null}
       </View>
       {label ? (
-        <View style={{ flex: 1, gap: 2 }}>
+        <View style={{ flex: 1, gap: 4 }}>
           <Text>{label}</Text>
           {description ? <Text variant="subhead" tone="muted">{description}</Text> : null}
         </View>

@@ -82,7 +82,7 @@ export function Sheet({ open, onClose, title, children, dismissible = true }: Sh
             transform: [{ translateY: y }],
           }}
         >
-          <View {...pan.panHandlers} style={{ ...({ userSelect: 'none' } as object), paddingTop: 6, paddingBottom: title ? 4 : 12, alignItems: 'center' }}>
+          <View {...pan.panHandlers} style={{ ...({ userSelect: 'none' } as object), paddingTop: 8, paddingBottom: title ? 4 : 12, alignItems: 'center' }}>
             <View style={{ width: 36, height: 5, borderRadius: 3, backgroundColor: t.c.muted, opacity: 0.5 }} />
             {title ? (
               <Text variant="headline" accessibilityRole="header" style={{ marginTop: 12, marginBottom: 8, alignSelf: 'center', paddingHorizontal: 16 }}>

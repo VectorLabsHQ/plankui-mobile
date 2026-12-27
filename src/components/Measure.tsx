@@ -48,7 +48,7 @@ export function ProgressCircle({ value, size = 96, thickness, color, children, a
     <View
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(p * 100) }}
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p * 100)}
       style={{ width: size, height: size }}
     >
       <View style={{ position: 'absolute', width: size, height: size, borderRadius: half, borderWidth: w, borderColor: t.c.fill }} />
@@ -142,7 +142,7 @@ export function Meter({ label, value, max = 100, valueLabel, warnAt, dangerAt, c
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={[label, right, caption].filter(Boolean).join(', ')}
-      accessibilityValue={{ min: 0, max, now: value }}
+      aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}
       style={{ gap: 8 }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 12 }}>

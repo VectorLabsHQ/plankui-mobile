@@ -53,7 +53,7 @@ export default function Cart() {
               {items.map((it) => (
                 <View key={it.id} style={{ gap: 8 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
-                    <View style={{ flex: 1, gap: 2 }}>
+                    <View style={{ flex: 1, gap: 4 }}>
                       <Text variant="headline">{it.name}</Text>
                       <Text variant="subhead" tone="muted">{`${it.detail} · ${money(it.price)} each`}</Text>
                     </View>

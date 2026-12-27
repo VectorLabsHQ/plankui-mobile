@@ -149,7 +149,7 @@ export function NavBar({ title, subtitle, variant = 'standard', onBack, backLabe
 /** Drawn by <Screen> as the first thing in the scroll view for large, medium and search bars. */
 export function BigTitle({ title, subtitle, reserve = 0 }: { title: string; subtitle?: string; variant?: NavBarVariant; /** Width kept free at the end for the bar's buttons on this row. */ reserve?: number }) {
   return (
-    <View style={{ paddingTop: 0, gap: 2 }}>
+    <View style={{ paddingTop: 0, gap: 4 }}>
       <Text variant="largeTitle" accessibilityRole="header" style={reserve ? { paddingRight: reserve } : undefined}>
         {title}
       </Text>
@@ -190,7 +190,7 @@ export function NavBarButton({ icon, label, onPress, prominent, disabled, access
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: !!disabled }}
+      aria-disabled={!!disabled}
       hitSlop={4}
       android_ripple={{ color: t.wash(t.c.ink), borderless: true, radius: 22 }}
       style={({ pressed }) => ({
@@ -202,7 +202,7 @@ export function NavBarButton({ icon, label, onPress, prominent, disabled, access
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: back && !chip ? 'flex-start' : 'center',
-        gap: 2,
+        gap: 4,
         opacity: disabled ? 0.35 : pressed && t.os !== 'android' ? 0.5 : 1,
       })}
     >

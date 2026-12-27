@@ -34,7 +34,7 @@ export function IconButton({ icon, accessibilityLabel, onPress, variant = 'tinte
       hitSlop={slop}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled: !!disabled }}
+      aria-disabled={!!disabled}
       android_ripple={{ color: variant === 'filled' ? 'rgba(255,255,255,0.24)' : t.wash(t.c.ink), borderless: true, radius: d / 2 + 4 }}
       style={({ pressed }) => ({
         width: d,

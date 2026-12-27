@@ -22,12 +22,12 @@ export function MessageBubble({ children, from, meta, last = true }: MessageBubb
   const r = t.look.r(18);
   const tight = t.look.r(6);
   return (
-    <View style={{ alignItems: me ? 'flex-end' : 'flex-start', marginBottom: last ? 10 : 2 }}>
+    <View style={{ alignItems: me ? 'flex-end' : 'flex-start', marginBottom: last ? 12 : 4 }}>
       <View
         style={{
           maxWidth: '78%',
-          paddingHorizontal: 14,
-          paddingVertical: 9,
+          paddingHorizontal: 16,
+          paddingVertical: 8,
           backgroundColor: me ? t.c.accent : t.c.fill,
           borderTopLeftRadius: r,
           borderTopRightRadius: r,
@@ -38,7 +38,7 @@ export function MessageBubble({ children, from, meta, last = true }: MessageBubb
       >
         {typeof children === 'string' ? <Text style={{ color: me ? t.c.onAccent : t.c.ink }}>{children}</Text> : children}
       </View>
-      {meta && last ? <Text variant="caption" tone="muted" style={{ marginTop: 4, marginHorizontal: 6 }}>{meta}</Text> : null}
+      {meta && last ? <Text variant="caption" tone="muted" style={{ marginTop: 4, marginHorizontal: 8 }}>{meta}</Text> : null}
     </View>
   );
 }
@@ -55,8 +55,8 @@ export function TypingIndicator({ accessibilityLabel = 'Typing' }: { accessibili
     return () => loop.stop();
   }, [reduced, a]);
   return (
-    <View accessible accessibilityLabel={accessibilityLabel} accessibilityLiveRegion="polite" style={{ alignItems: 'flex-start', marginBottom: 10 }}>
-      <View style={{ flexDirection: 'row', gap: 5, paddingHorizontal: 14, height: 38, alignItems: 'center', borderRadius: t.look.r(18), borderBottomLeftRadius: t.look.r(6), backgroundColor: t.c.fill }}>
+    <View accessible accessibilityLabel={accessibilityLabel} accessibilityLiveRegion="polite" style={{ alignItems: 'flex-start', marginBottom: 12 }}>
+      <View style={{ flexDirection: 'row', gap: 4, paddingHorizontal: 16, height: 38, alignItems: 'center', borderRadius: t.look.r(18), borderBottomLeftRadius: t.look.r(6), backgroundColor: t.c.fill }}>
         {[0, 1, 2].map((i) => {
           // Each dot rises and brightens in turn.
           const s = i / 3;

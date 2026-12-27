@@ -36,7 +36,7 @@ export default function Checkout() {
         <View style={{ gap: 16 }}>
           {ITEMS.map((it) => (
             <View key={it.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <View style={{ flex: 1, gap: 2 }}>
+              <View style={{ flex: 1, gap: 4 }}>
                 <Text variant="headline">{it.name}</Text>
                 <Text variant="subhead" tone="muted">{money(it.price)} each</Text>
               </View>

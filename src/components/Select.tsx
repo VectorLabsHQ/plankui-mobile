@@ -30,7 +30,7 @@ export function Select({ label, value, options, onChange, placeholder = 'Choose'
   const [open, setOpen] = useState(false);
   const current = options.find((o) => o.value === value);
   return (
-    <View style={{ gap: 6, opacity: disabled ? 0.5 : 1 }}>
+    <View style={{ gap: 8, opacity: disabled ? 0.5 : 1 }}>
       <Text variant="footnote" tone={error ? 'danger' : 'ink2'} weight="500">
         {label}
       </Text>
@@ -43,7 +43,7 @@ export function Select({ label, value, options, onChange, placeholder = 'Choose'
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${current?.label ?? placeholder}`}
         accessibilityHint={error ?? hint}
-        accessibilityState={{ disabled: !!disabled, expanded: open }}
+        aria-disabled={!!disabled} aria-expanded={open}
         android_ripple={{ color: t.wash(t.c.ink) }}
         style={({ pressed }) => ({
           minHeight: 44,

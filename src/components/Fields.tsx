@@ -34,7 +34,7 @@ export function PasswordField({ kind = 'current', label = 'Password', ...rest }:
           accessibilityRole="button"
           accessibilityLabel={shown ? 'Hide password' : 'Show password'}
           hitSlop={6}
-          style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 10, justifyContent: 'center', opacity: pressed ? 0.5 : 1 })}
+          style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 12, justifyContent: 'center', opacity: pressed ? 0.5 : 1 })}
         >
           <Text variant="subhead" weight="600" style={{ color: t.washInk() }}>{shown ? 'Hide' : 'Show'}</Text>
         </Pressable>

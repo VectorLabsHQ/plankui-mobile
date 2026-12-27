@@ -38,7 +38,7 @@ export function Collapsible({ title, children, open, defaultOpen = false, onOpen
       <Pressable
         onPress={toggle}
         accessibilityRole="button"
-        accessibilityState={{ expanded: on }}
+        aria-expanded={on}
         hitSlop={8}
         style={{ minHeight: t.hit, flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start' }}
       >

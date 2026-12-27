@@ -92,12 +92,12 @@ export function ToastProvider({ children, bottomOffset = 0 }: ToastProviderProps
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 10,
+              gap: 12,
               width: undefined,
               maxWidth: 560,
               minHeight: 44,
               paddingLeft: 16,
-              paddingRight: toast.action ? 6 : 16,
+              paddingRight: toast.action ? 4 : 16,
               ...(t.look.card),
               borderRadius: t.look.r(22),
               backgroundColor: t.look.name === 'glass' ? (t.look.card.backgroundColor as string) : t.c.surface,
@@ -120,7 +120,7 @@ export function ToastProvider({ children, bottomOffset = 0 }: ToastProviderProps
                   hide();
                 }}
                 accessibilityRole="button"
-                style={{ minHeight: t.hit, paddingHorizontal: 10, justifyContent: 'center', marginLeft: 0 }}
+                style={{ minHeight: t.hit, paddingHorizontal: 12, justifyContent: 'center', marginLeft: 0 }}
               >
                 <Text variant="subhead" weight="600" style={{ color: t.washInk() }}>
                   {toast.action.label}

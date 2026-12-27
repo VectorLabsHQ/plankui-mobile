@@ -28,7 +28,7 @@ export function TextField({ label, hint, error, onFocus, onBlur, editable = true
   const len = (rest.value ?? rest.defaultValue ?? '').length;
 
   return (
-    <View style={{ gap: 6, opacity: editable ? 1 : 0.5 }}>
+    <View style={{ gap: 8, opacity: editable ? 1 : 0.5 }}>
       <Text variant="footnote" tone={error ? 'danger' : 'ink2'} weight="500">
         {label}
       </Text>

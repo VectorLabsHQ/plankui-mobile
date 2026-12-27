@@ -25,7 +25,7 @@ export function Stat({ label, value, change, tone, caption }: StatProps) {
         <Text variant="subhead" tone="muted" numberOfLines={1}>{label}</Text>
         <Text variant="title" weight="600" numberOfLines={1} adjustsFontSizeToFit style={{ fontVariant: ['tabular-nums'] }}>{value}</Text>
         {change || caption ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 6, alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 8, alignItems: 'center' }}>
             {change ? <Text variant="subhead" weight="500" style={{ color, fontVariant: ['tabular-nums'] }}>{`${tn === 'muted' ? '' : down ? '↓' : '↑'} ${change}`.trim()}</Text> : null}
             {caption ? <Text variant="subhead" tone="muted">{caption}</Text> : null}
           </View>

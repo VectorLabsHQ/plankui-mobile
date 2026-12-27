@@ -56,12 +56,12 @@ export function Button({
       hitSlop={slop}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? children}
-      accessibilityState={{ disabled: !!off, busy: !!loading }}
+      aria-disabled={!!off} aria-busy={!!loading}
       android_ripple={{ color: variant === 'filled' ? 'rgba(255,255,255,0.24)' : t.wash(base), borderless: false }}
       style={({ pressed }) => [
         {
           height,
-          paddingHorizontal: variant === 'plain' ? 12 : size === 'sm' ? 14 : 20,
+          paddingHorizontal: variant === 'plain' ? 12 : size === 'sm' ? 16 : 24,
           borderRadius: t.look.r(size === 'lg' ? 14 : size === 'sm' ? 8 : 12),
           backgroundColor: bg,
           borderWidth: variant === 'outline' ? 1 : 0,

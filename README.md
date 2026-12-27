@@ -12,7 +12,7 @@ In an Expo app:
 npx expo install plankui-mobile react-native-safe-area-context react-native-svg expo-haptics
 ```
 
-Icons are a separate, optional package: `plankui-mobile` carries only the few glyphs its own components draw. For your own icons add [PlankUI Icons](https://plankui.com/docs/icons), 6,039 of them with the same names as on the web:
+Icons are a separate, optional package: `plankui-mobile` carries only the few glyphs its own components draw. For your own icons add [PlankUI Icons](https://plankui.com/docs/icons), 6,164 of them with the same names as on the web:
 
 ```bash
 npx expo install @plankui/icons-native
@@ -57,17 +57,17 @@ export default function App() {
 ## Components
 
 Navigation: NavBar (standard, center, large, medium, search, transparent, modal), NavBarButton, TabBar, SearchField, Steps.
-Inputs: Button, IconButton, TextField, PasswordField, TextArea, Select, Checkbox, RadioGroup, Switch, Slider, Stepper, SegmentedControl, Chip, ChipRow, Rating, Calendar, Link.
-Lists and layout: Screen, Card, ListSection, ListItem, DescriptionList, Divider, Collapsible, Carousel, PageControl, Timeline.
+Inputs: Button, IconButton, TextField, PasswordField, TextArea, Select, Checkbox, RadioGroup, Switch, Slider, Stepper, SegmentedControl, Chip, ChipRow, Rating, Calendar, Link, HoldButton, SlideConfirm, MoneyField, SignaturePad, RangeHistogram, AutonomyDial.
+Lists and layout: Screen, Card, ListSection, ListItem, DescriptionList, Divider, Collapsible, Carousel, PageControl, Timeline, SortableList, ImageCompare.
 Overlays: Sheet, Dialog, Toast.
 Feedback: Banner, ProgressBar, ProgressCircle, Meter, Spinner, EmptyState.
-Display: Text, Avatar, AvatarGroup, Badge, StatusDot, Glyph, Stat, CountUp, BarList, BarChart, Sparkline, MessageBubble, TypingIndicator, ReadMore, Marquee.
+Display: Text, Avatar, AvatarGroup, Badge, StatusDot, Glyph, Stat, CountUp, BarList, BarChart, Sparkline, WaffleChart, MessageBubble, ReactionBar, TypingIndicator, ReadMore, Marquee.
 
 Every component looks the same on iOS, Android and the web, in PlankUI's own design. Only behaviour follows the platform: touch targets are at least 44 pt on iOS and 48 dp on Android, Android presses show its ripple, and the Android back button closes sheets and dialogs. Every control has screen-reader roles and labels.
 
 ## Screens
 
-Eighteen ready-made screens built from these components ship in the package: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall, empty states, product detail, cart, order tracking, search, notifications, members, security, article and help center. Each has its code and a prompt for your agent at [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
+Twenty-two ready-made screens built from these components ship in the package: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall, empty states, product detail, cart, order tracking, search, notifications, members, security, article, help center, ticket picker, two-factor setup, share access and email draft. Each has its code and a prompt for your agent at [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
 
 ```tsx
 import { SettingsScreen } from 'plankui-mobile/screens';

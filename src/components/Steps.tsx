@@ -20,7 +20,7 @@ export function Steps({ steps, current, variant = 'bar' }: StepsProps) {
   const label = `Step ${at + 1} of ${n}${steps[at] ? `, ${steps[at]}` : ''}`;
   if (variant === 'dots') {
     return (
-      <View accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{ min: 1, max: n, now: at + 1 }} style={{ flexDirection: 'row', gap: 8, justifyContent: 'center', alignItems: 'center' }}>
+      <View accessible accessibilityRole="progressbar" accessibilityLabel={label} aria-valuemin={1} aria-valuemax={n} aria-valuenow={at + 1} style={{ flexDirection: 'row', gap: 8, justifyContent: 'center', alignItems: 'center' }}>
         {steps.map((s, i) => (
           <View key={s + i} style={{ width: i === at ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: i <= at ? t.c.accent : t.c.rule2, opacity: i < at ? 0.5 : 1 }} />
         ))}
@@ -36,7 +36,7 @@ export function Steps({ steps, current, variant = 'bar' }: StepsProps) {
     </View>
   );
   return (
-    <View accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{ min: 1, max: n, now: at + 1 }} style={{ gap: 10 }}>
+    <View accessible accessibilityRole="progressbar" accessibilityLabel={label} aria-valuemin={1} aria-valuemax={n} aria-valuenow={at + 1} style={{ gap: 12 }}>
       {head}
       <View style={{ flexDirection: 'row', gap: 4 }}>
         {steps.map((s, i) => (

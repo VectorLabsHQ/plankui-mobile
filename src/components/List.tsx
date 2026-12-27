@@ -23,7 +23,7 @@ export function ListSection({ title, footer, children }: ListSectionProps) {
           tone="muted"
           weight={undefined}
           accessibilityRole="header"
-          style={{ paddingHorizontal: 16, paddingBottom: 6, textTransform: 'uppercase' }}
+          style={{ paddingHorizontal: 16, paddingBottom: 8, textTransform: 'uppercase' }}
         >
           {title}
         </Text>
@@ -41,7 +41,7 @@ export function ListSection({ title, footer, children }: ListSectionProps) {
         </View>
       </View>
       {footer ? (
-        <Text variant="footnote" tone="muted" style={{ paddingHorizontal: 16, paddingTop: 6 }}>
+        <Text variant="footnote" tone="muted" style={{ paddingHorizontal: 16, paddingTop: 8 }}>
           {footer}
         </Text>
       ) : null}
@@ -71,7 +71,7 @@ export function ListItem({ title, subtitle, left, right, value, onPress, chevron
   const body = (
     <>
       {left ? <View style={{ minWidth: LEAD, alignItems: 'center' }}>{left}</View> : null}
-      <View style={{ flex: 1, gap: 2 }}>
+      <View style={{ flex: 1, gap: 4 }}>
         <Text variant="body" style={destructive ? { color: t.washInk(t.c.danger) } : null} numberOfLines={1}>
           {title}
         </Text>
@@ -90,7 +90,7 @@ export function ListItem({ title, subtitle, left, right, value, onPress, chevron
   const row = {
     minHeight: subtitle ? (60) : 44,
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 12,
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     gap: 12,
@@ -104,7 +104,7 @@ export function ListItem({ title, subtitle, left, right, value, onPress, chevron
       }}
       accessibilityRole="button"
       accessibilityLabel={[title, subtitle, value].filter(Boolean).join(', ')}
-      accessibilityState={selected !== undefined ? { selected } : undefined}
+      aria-selected={selected}
       android_ripple={{ color: t.wash(t.c.ink) }}
       style={({ pressed }) => [row, pressed && t.os !== 'android' && { backgroundColor: t.c.fill }]}
     >

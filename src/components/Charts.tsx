@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { useTheme } from '../theme';
+import { useTheme, withAlpha } from '../theme';
 import { haptic } from '../haptics';
 import { Text } from './Text';
 
@@ -19,12 +19,12 @@ export function BarList({ items, format = fmtDefault }: BarListProps) {
   const t = useTheme();
   const max = Math.max(1, ...items.map((i) => i.value));
   return (
-    <View accessibilityRole="list" style={{ gap: 6 }}>
+    <View accessibilityRole="list" style={{ gap: 8 }}>
       {items.map((it) => (
         <View key={it.label} accessible accessibilityLabel={`${it.label}, ${format(it.value)}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ flex: 1, height: 36, justifyContent: 'center' }}>
-            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${(it.value / max) * 100}%`, borderRadius: t.look.r(8), backgroundColor: t.wash() }} />
-            <Text variant="subhead" numberOfLines={1} style={{ paddingHorizontal: 10 }}>{it.label}</Text>
+            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${(it.value / max) * 100}%`, borderRadius: t.look.r(8), backgroundColor: withAlpha(t.c.accent, t.scheme === 'dark' ? 0.45 : 0.28) }} />
+            <Text variant="subhead" numberOfLines={1} style={{ paddingHorizontal: 12 }}>{it.label}</Text>
           </View>
           <Text variant="subhead" weight="500" style={{ minWidth: 44, textAlign: 'right', fontVariant: ['tabular-nums'] }}>{format(it.value)}</Text>
         </View>
@@ -52,14 +52,14 @@ export function BarChart({ data, height = 160, format = fmtDefault, defaultSelec
   const max = Math.max(1, ...data.map((d) => d.value));
   const picked = data[sel];
   return (
-    <View accessibilityLabel={accessibilityLabel} style={{ gap: 10 }}>
+    <View accessibilityLabel={accessibilityLabel} style={{ gap: 12 }}>
       {picked ? (
         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }} accessibilityLiveRegion="polite">
           <Text variant="title2" weight="600" style={{ fontVariant: ['tabular-nums'] }}>{format(picked.value)}</Text>
           <Text variant="subhead" tone="muted">{picked.label}</Text>
         </View>
       ) : null}
-      <View style={{ height, flexDirection: 'row', alignItems: 'flex-end', gap: 6, borderBottomWidth: 1, borderColor: t.c.rule }}>
+      <View style={{ height, flexDirection: 'row', alignItems: 'flex-end', gap: 8, borderBottomWidth: 1, borderColor: t.c.rule }}>
         {data.map((d, i) => {
           const on = i === sel;
           return (
@@ -71,7 +71,7 @@ export function BarChart({ data, height = 160, format = fmtDefault, defaultSelec
               }}
               accessibilityRole="button"
               accessibilityLabel={`${d.label}, ${format(d.value)}`}
-              accessibilityState={{ selected: on }}
+              aria-selected={on}
               style={{ flex: 1, height: '100%', justifyContent: 'flex-end' }}
             >
               <View
@@ -79,7 +79,7 @@ export function BarChart({ data, height = 160, format = fmtDefault, defaultSelec
                   height: `${Math.max(2, (d.value / max) * 100)}%`,
                   borderTopLeftRadius: t.look.r(6),
                   borderTopRightRadius: t.look.r(6),
-                  backgroundColor: on ? t.c.accent : t.wash(),
+                  backgroundColor: on ? t.c.accent : withAlpha(t.c.accent, 0.5),
                   ...(t.look.name === 'brutal' ? { borderWidth: 2, borderBottomWidth: 0, borderColor: t.c.ink } : null),
                 }}
               />
@@ -87,7 +87,7 @@ export function BarChart({ data, height = 160, format = fmtDefault, defaultSelec
           );
         })}
       </View>
-      <View style={{ flexDirection: 'row', gap: 6 }} importantForAccessibility="no-hide-descendants">
+      <View style={{ flexDirection: 'row', gap: 8 }} importantForAccessibility="no-hide-descendants">
         {data.map((d, i) => (
           <Text key={`${d.label}-${i}`} variant="caption" numberOfLines={1} style={{ flex: 1, textAlign: 'center', color: i === sel ? t.c.ink : t.c.muted }}>{d.label}</Text>
         ))}

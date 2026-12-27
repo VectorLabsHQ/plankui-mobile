@@ -40,7 +40,7 @@ export function ProgressBar({ value, accessibilityLabel = 'Progress' }: Progress
     <View
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      accessibilityValue={indeterminate ? undefined : { min: 0, max: 100, now: Math.round(value! * 100) }}
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={indeterminate ? undefined : Math.round(value! * 100)}
       style={{ height: h, borderRadius: t.look.r(h / 2), backgroundColor: t.c.fill, overflow: 'hidden', ...(brutal ? { borderWidth: 2, borderColor: t.c.ink } : null) }}
     >
       {indeterminate ? (

@@ -29,12 +29,12 @@ export function RadioGroup({ options, value, onChange, accessibilityLabel }: Rad
               onChange(o.value);
             }}
             accessibilityRole="radio"
-            accessibilityState={{ checked: on }}
+            aria-checked={on}
             accessibilityLabel={o.label}
             android_ripple={{ color: t.wash(t.c.ink) }}
             style={({ pressed }) => ({
               minHeight: t.hit,
-              paddingVertical: 10,
+              paddingVertical: 12,
               flexDirection: 'row',
               alignItems: 'center',
               gap: 16,
@@ -43,7 +43,7 @@ export function RadioGroup({ options, value, onChange, accessibilityLabel }: Rad
               opacity: pressed && !ripple ? 0.6 : 1,
             })}
           >
-            <View style={{ flex: 1, gap: 2 }}>
+            <View style={{ flex: 1, gap: 4 }}>
               <Text>{o.label}</Text>
               {o.description ? <Text variant="subhead" tone="muted">{o.description}</Text> : null}
             </View>

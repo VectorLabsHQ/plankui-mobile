@@ -39,7 +39,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
               </View>
               {last ? null : <View style={{ flex: 1, width: 1, backgroundColor: nextDone ? t.c.accent : t.c.rule }} />}
             </View>
-            <View style={{ flex: 1, paddingTop: 3, paddingBottom: last ? 0 : 24, gap: 2 }}>
+            <View style={{ flex: 1, paddingTop: 4, paddingBottom: last ? 0 : 24, gap: 4 }}>
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'baseline' }}>
                 <Text variant="callout" weight="500" style={{ flex: 1, color: state === 'next' ? t.c.muted : t.c.ink }}>{it.title}</Text>
                 {it.time ? <Text variant="footnote" tone="muted">{it.time}</Text> : null}

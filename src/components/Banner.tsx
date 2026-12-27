@@ -24,7 +24,7 @@ export function Banner({ title, message, tone = 'info', action, onDismiss }: Ban
       style={{
         flexDirection: 'row',
         gap: 12,
-        padding: 14,
+        padding: 16,
         borderRadius: t.look.r(14),
         backgroundColor: withAlpha(color, t.scheme === 'dark' ? 0.14 : 0.1),
         borderWidth: brutal ? 2 : 0,
@@ -37,7 +37,7 @@ export function Banner({ title, message, tone = 'info', action, onDismiss }: Ban
         <Text variant="headline">{title}</Text>
         {message ? <Text variant="subhead" tone="ink2">{message}</Text> : null}
         {action ? (
-          <View style={{ marginTop: 6 }}>
+          <View style={{ marginTop: 8 }}>
             <Button size="sm" variant="outline" tone={tone === 'danger' ? 'danger' : 'accent'} onPress={action.onPress}>
               {action.label}
             </Button>
@@ -45,7 +45,7 @@ export function Banner({ title, message, tone = 'info', action, onDismiss }: Ban
         ) : null}
       </View>
       {onDismiss ? (
-        <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={12} style={{ paddingTop: 2 }}>
+        <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={12} style={{ paddingTop: 4 }}>
           <Glyph name="close" color={t.c.muted} size={12} />
         </Pressable>
       ) : null}

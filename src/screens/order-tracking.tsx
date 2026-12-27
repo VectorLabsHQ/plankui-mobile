@@ -33,7 +33,7 @@ export default function OrderTracking() {
       <Card>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Avatar name="Leo Duarte" size={44} />
-          <View style={{ flex: 1, gap: 2 }}>
+          <View style={{ flex: 1, gap: 4 }}>
             <Text variant="headline">Leo Duarte</Text>
             <Text variant="subhead" tone="muted">Your courier · 3 stops away</Text>
           </View>

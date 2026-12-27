@@ -24,7 +24,7 @@ export function Rating({ value, onChange, max = 5, size = 28, accessibilityLabel
   );
   if (!onChange) {
     return (
-      <View style={{ flexDirection: 'row', gap: 2 }} accessibilityRole="image" accessibilityLabel={`${accessibilityLabel}: ${value} of ${max}`}>
+      <View style={{ flexDirection: 'row', gap: 4 }} accessibilityRole="image" accessibilityLabel={`${accessibilityLabel}: ${value} of ${max}`}>
         {Array.from({ length: max }, (_, i) => <View key={i}>{star(i + 1)}</View>)}
       </View>
     );
@@ -35,7 +35,7 @@ export function Rating({ value, onChange, max = 5, size = 28, accessibilityLabel
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={accessibilityLabel}
-      accessibilityValue={{ min: 0, max, now: shown, text: `${shown} of ${max}` }}
+      aria-valuemin={0} aria-valuemax={max} aria-valuenow={shown} aria-valuetext={`${shown} of ${max}`}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => onChange(Math.max(0, Math.min(max, shown + (e.nativeEvent.actionName === 'increment' ? 1 : -1))))}
     >

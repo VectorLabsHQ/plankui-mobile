@@ -84,6 +84,10 @@ export type Theme = {
   font: { body?: string; display?: string };
   /** Smallest touch target: 44 pt (Apple HIG), 48 dp (Material). */
   hit: number;
+  /** Chart series: the accent, then four vivid companions that never share its hue. */
+  chart: string[];
+  /** A chart colour held dark enough for white labels on it. */
+  chartFill: (color: string) => string;
   /** Translucent accent for tinted buttons, selections and pills. */
   wash: (color?: string) => string;
   /** A colour as text, plain or on its own wash: moved towards the ink until it passes 4.5:1. Use it for every accent or status label. */
@@ -152,6 +156,8 @@ export function PlankProvider({ children, platform, scheme, theme = 'volt', acce
       type: typeScale,
       font: { body: fonts?.body ?? (theme === 'terminal' ? MONO : undefined), display: fonts?.display ?? fonts?.body ?? (theme === 'terminal' ? MONO : undefined) },
       hit: os === 'android' ? 48 : 44,
+      chart: series(c.accent),
+      chartFill: (color) => readable(color, ['#ffffff'], '#000000', 0),
       wash: (color = c.accent) => withAlpha(color, sc === 'dark' ? 0.24 : 0.12),
       washInk: (color = c.accent) => readable(color, [c.surface, flatCard, c.grouped, c.bg], c.ink, sc === 'dark' ? 0.24 : 0.12),
     };
@@ -195,7 +201,7 @@ function makeLook(name: LookName, c: Colors, sc: Scheme, radius: number, flatCar
           boxShadow: `inset 0 1px 0 rgba(255,255,255,0.25), 0 ${pressed ? 1 : 3}px 0 0 ${edge}`,
           transform: [{ translateY: pressed ? 2 : 0 }],
         }),
-        thumb: { backgroundColor: dark ? c.rule2 : c.bg, boxShadow: `0 2px 0 0 ${c.rule2}` },
+        thumb: { backgroundColor: dark ? mix(c.rule2, c.edge, 0.5) : c.bg, boxShadow: `0 2px 0 0 ${c.rule2}` },
       };
     case 'brutal':
       return {
@@ -216,7 +222,7 @@ function makeLook(name: LookName, c: Colors, sc: Scheme, radius: number, flatCar
         card: { backgroundColor: c.surface, ...(dark ? null : { boxShadow: '0 1px 2px rgba(0,0,0,0.05), 0 4px 14px -6px rgba(0,0,0,0.08)' }) },
         field: { backgroundColor: c.field, borderWidth: 1, borderColor: 'transparent' },
         button: () => ({ boxShadow: `inset 0 1px 0 rgba(255,255,255,0.2), 0 1px 2px rgba(0,0,0,${dark ? 0.5 : 0.12})` }),
-        thumb: { backgroundColor: dark ? c.rule2 : c.bg, boxShadow: '0 2px 6px rgba(0,0,0,0.12)' },
+        thumb: { backgroundColor: dark ? mix(c.rule2, c.edge, 0.5) : c.bg, boxShadow: '0 2px 6px rgba(0,0,0,0.12)' },
       };
   }
 }
@@ -265,6 +271,22 @@ export function readable(color: string, grounds: string[], ink: string, alpha: n
     if (hexGrounds.every((g) => contrast(text, mix(g, color, alpha)) >= 4.6)) return text;
   }
   return ink;
+}
+
+/** Hue of a hex colour in degrees, or null for a grey. */
+function hue(hex: string) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return null;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
+  const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+  if (d < 16) return null;
+  return ((max === r ? (g - b) / d : max === g ? 2 + (b - r) / d : 4 + (r - g) / d) * 60 + 360) % 360;
+}
+
+/** The accent, then pink, sky, orange and green, the same as --chart-2 to --chart-5 on the web. The one closest to the accent becomes blue. */
+export function series(accent: string) {
+  const at = hue(accent);
+  const far = (c: string) => { const d = Math.abs(hue(c)! - (at ?? 0)); return at === null || Math.min(d, 360 - d) > 26; };
+  return [accent, ...['#f11d88', '#00bbe6', '#fb7c01', '#09b74a'].map((c) => (far(c) ? c : '#286ef9'))];
 }
 
 /** Lighten (+) or darken (-) a hex colour towards white or black. */

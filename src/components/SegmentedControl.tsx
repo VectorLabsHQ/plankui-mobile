@@ -35,19 +35,19 @@ export function SegmentedControl({ options, value, onChange, accessibilityLabel 
     <View
       accessibilityRole="tablist"
       accessibilityLabel={accessibilityLabel}
-      onLayout={(e) => setW(e.nativeEvent.layout.width - 4)}
-      style={{ flexDirection: 'row', height: 36, padding: 2, borderRadius: t.look.r(9), backgroundColor: t.c.fill, ...(t.look.name === 'brutal' ? { borderWidth: 2, borderColor: t.c.ink, padding: 0 } : null) }}
+      onLayout={(e) => setW(e.nativeEvent.layout.width - 8)}
+      style={{ flexDirection: 'row', height: 36, padding: 4, borderRadius: t.look.r(10), backgroundColor: t.c.fill, ...(t.look.name === 'brutal' ? { borderWidth: 2, borderColor: t.c.ink, padding: 0 } : null) }}
     >
       {w > 0 && (
         <Animated.View
           style={{
             position: 'absolute',
-            top: 2,
-            left: 2,
-            bottom: 2,
+            top: 4,
+            left: 4,
+            bottom: 4,
             width: seg,
             ...t.look.thumb,
-            borderRadius: t.look.r(7),
+            borderRadius: t.look.r(6),
             transform: [{ translateX: x }],
           }}
         />
@@ -57,7 +57,7 @@ export function SegmentedControl({ options, value, onChange, accessibilityLabel 
           key={o}
           onPress={() => pick(i)}
           accessibilityRole="tab"
-          accessibilityState={{ selected: i === value }}
+          aria-selected={i === value}
           hitSlop={{ top: 4, bottom: 4 }}
           style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
         >

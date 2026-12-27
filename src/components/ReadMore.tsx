@@ -20,7 +20,7 @@ export function ReadMore({ children, lines = 3, moreLabel = 'Read more', lessLab
   const h = useRef({ full: 0, shown: 0 });
   const check = () => { if (!open) setCut(h.current.full > h.current.shown + 1); };
   return (
-    <View style={{ gap: 6, alignItems: 'flex-start' }}>
+    <View style={{ gap: 8, alignItems: 'flex-start' }}>
       {/* An unclamped copy, out of sight: the button only shows when it is taller than the clamped text. */}
       <Text
         variant="subhead"
@@ -48,7 +48,7 @@ export function ReadMore({ children, lines = 3, moreLabel = 'Read more', lessLab
             setOpen(!open);
           }}
           accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
+          aria-expanded={open}
           hitSlop={12}
         >
           <Text variant="subhead" weight="500" style={{ color: t.washInk() }}>{open ? lessLabel : moreLabel}</Text>

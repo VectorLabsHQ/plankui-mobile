@@ -15,7 +15,7 @@ export function PageControl({ count, index, onChange }: PageControlProps) {
           disabled={!onChange}
           onPress={() => onChange?.(i)}
           hitSlop={{ top: 12, bottom: 12 }}
-          style={{ paddingHorizontal: 3, paddingVertical: 8 }}
+          style={{ paddingHorizontal: 4, paddingVertical: 8 }}
           importantForAccessibility="no"
         >
           <View style={{ width: i === index ? 20 : 6, height: 6, borderRadius: 3, backgroundColor: i === index ? t.c.ink : t.c.rule2 }} />

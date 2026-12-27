@@ -20,10 +20,10 @@ export function SearchField({ value, onChangeText, placeholder = 'Search', onFoc
           flex: 1,
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 6,
-          height: 38,
+          gap: 8,
+          height: 40,
           paddingHorizontal: 8,
-          borderRadius: 10,
+          borderRadius: t.look.r(10),
           backgroundColor: t.c.fill,
         }}
       >
