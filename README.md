@@ -67,7 +67,7 @@ Every component looks the same on iOS, Android and the web, in PlankUI's own des
 
 ## Screens
 
-Nine ready-made screens built from these components ship in the package: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall and empty states. Each has its code and a prompt for your agent at [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
+Eighteen ready-made screens built from these components ship in the package: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall, empty states, product detail, cart, order tracking, search, notifications, members, security, article and help center. Each has its code and a prompt for your agent at [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
 
 ```tsx
 import { SettingsScreen } from 'plankui-mobile/screens';
