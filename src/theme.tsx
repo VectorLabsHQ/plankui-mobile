@@ -114,7 +114,7 @@ export type PlankProviderProps = {
   fonts?: { body?: string; display?: string };
 };
 
-const MONO = Platform.select({ ios: 'Menlo', android: 'monospace', default: 'ui-monospace, Menlo, monospace' });
+export const MONO = Platform.select({ ios: 'Menlo', android: 'monospace', default: 'ui-monospace, Menlo, monospace' });
 
 export function PlankProvider({ children, platform, scheme, theme = 'volt', accent, look = 'soft', radius = 1, fonts }: PlankProviderProps) {
   const system = useColorScheme();
