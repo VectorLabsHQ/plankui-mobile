@@ -2,7 +2,7 @@
 // group: Team
 // summary: Invite people to a document, change what each can do or remove them, and set who can open the link.
 import { useState } from 'react';
-import { Avatar, Badge, Button, ListItem, ListSection, NavBar, Screen, SegmentedControl, Sheet, Switch, Text, TextField, useToast } from '..';
+import { Avatar, Badge, Button, Card, ListItem, ListSection, NavBar, Screen, SegmentedControl, Sheet, Switch, Text, TextField, useToast } from '..';
 
 const ROLES = ['View', 'Comment', 'Edit'];
 type Person = { id: string; name: string; email: string; role: number | 'owner' };
@@ -34,9 +34,11 @@ export default function ShareAccess() {
 
   return (
     <Screen grouped header={<NavBar title="Share Autumn plan" grouped onBack={() => toast('Back to the plan')} />}>
-      <TextField label="Invite by email" value={email} onChangeText={(v) => { setEmail(v); setError(undefined); }} placeholder="name@company.example" keyboardType="email-address" autoCapitalize="none" autoComplete="email" error={error} />
-      <SegmentedControl options={ROLES} value={role} onChange={setRole} accessibilityLabel="What they can do" />
-      <Button block onPress={invite}>Send invite</Button>
+      <Card style={{ gap: 16 }}>
+        <TextField label="Invite by email" value={email} onChangeText={(v) => { setEmail(v); setError(undefined); }} placeholder="name@company.example" keyboardType="email-address" autoCapitalize="none" autoComplete="email" error={error} />
+        <SegmentedControl options={ROLES} value={role} onChange={setRole} accessibilityLabel="What they can do" />
+        <Button block onPress={invite}>Send invite</Button>
+      </Card>
       <ListSection title="People with access" footer="Tap a person to change what they can do.">
         {people.map((p) => (
           <ListItem key={p.id} left={<Avatar name={p.name} size={32} />} title={p.name} subtitle={p.email} right={<Badge tone="neutral">{p.role === 'owner' ? 'Owner' : ROLES[p.role]!}</Badge>} chevron={p.role !== 'owner'} onPress={p.role === 'owner' ? undefined : () => setEditing(p.id)} />

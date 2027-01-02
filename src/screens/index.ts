@@ -24,8 +24,17 @@ import TicketPicker from './ticket-picker';
 import TwoFactorSetup from './two-factor-setup';
 import ShareAccess from './share-access';
 import EmailDraft from './email-draft';
+import EditProfile from './edit-profile';
+import NotificationSettings from './notification-settings';
+import DeleteAccount from './delete-account';
+import BulkActions from './bulk-actions';
+import Maintenance from './maintenance';
+import Reviews from './reviews';
+import PromoCode from './promo-code';
+import Wishlist from './wishlist';
+import OrderHistory from './order-history';
 
-export { SignIn as SignInScreen, Onboarding as OnboardingScreen, Settings as SettingsScreen, Profile as ProfileScreen, Chat as ChatScreen, Checkout as CheckoutScreen, Wallet as WalletScreen, Paywall as PaywallScreen, EmptyStates as EmptyStatesScreen, ProductDetail as ProductDetailScreen, Cart as CartScreen, OrderTracking as OrderTrackingScreen, Search as SearchScreen, Notifications as NotificationsScreen, Members as MembersScreen, Security as SecurityScreen, Article as ArticleScreen, HelpCenter as HelpCenterScreen, TicketPicker as TicketPickerScreen, TwoFactorSetup as TwoFactorSetupScreen, ShareAccess as ShareAccessScreen, EmailDraft as EmailDraftScreen };
+export { SignIn as SignInScreen, Onboarding as OnboardingScreen, Settings as SettingsScreen, Profile as ProfileScreen, Chat as ChatScreen, Checkout as CheckoutScreen, Wallet as WalletScreen, Paywall as PaywallScreen, EmptyStates as EmptyStatesScreen, ProductDetail as ProductDetailScreen, Cart as CartScreen, OrderTracking as OrderTrackingScreen, Search as SearchScreen, Notifications as NotificationsScreen, Members as MembersScreen, Security as SecurityScreen, Article as ArticleScreen, HelpCenter as HelpCenterScreen, TicketPicker as TicketPickerScreen, TwoFactorSetup as TwoFactorSetupScreen, ShareAccess as ShareAccessScreen, EmailDraft as EmailDraftScreen, EditProfile as EditProfileScreen, NotificationSettings as NotificationSettingsScreen, DeleteAccount as DeleteAccountScreen, BulkActions as BulkActionsScreen, Maintenance as MaintenanceScreen, Reviews as ReviewsScreen, PromoCode as PromoCodeScreen, Wishlist as WishlistScreen, OrderHistory as OrderHistoryScreen };
 
 /** Every screen by its docs slug (plankui.com/docs/mobile/blocks/<slug>). */
 export const SCREENS: Record<string, ComponentType> = {
@@ -51,4 +60,13 @@ export const SCREENS: Record<string, ComponentType> = {
   'two-factor-setup': TwoFactorSetup,
   'share-access': ShareAccess,
   'email-draft': EmailDraft,
+  'edit-profile': EditProfile,
+  'notification-settings': NotificationSettings,
+  'delete-account': DeleteAccount,
+  'bulk-actions': BulkActions,
+  'maintenance': Maintenance,
+  'reviews': Reviews,
+  'promo-code': PromoCode,
+  'wishlist': Wishlist,
+  'order-history': OrderHistory,
 };

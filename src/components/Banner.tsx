@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useTheme, withAlpha } from '../theme';
 import { Button } from './Button';
@@ -53,11 +53,20 @@ export function Banner({ title, message, tone = 'info', action, onDismiss }: Ban
   );
 }
 
-export type EmptyStateProps = { icon?: ReactNode; title: string; message?: string; action?: { label: string; onPress: () => void } };
+export type EmptyStateProps = {
+  icon?: ReactNode;
+  title: string;
+  message?: string;
+  /** `done` is for a request that is sent once, such as asking for access: the button then says it and stops. */
+  action?: { label: string; onPress?: () => void; done?: string };
+  /** A quieter way on, such as the saved copy when something did not load. */
+  secondAction?: { label: string; onPress: () => void };
+};
 
 /** What a screen shows when there is nothing yet: what it is for and the one step to fill it. */
-export function EmptyState({ icon, title, message, action }: EmptyStateProps) {
+export function EmptyState({ icon, title, message, action, secondAction }: EmptyStateProps) {
   const t = useTheme();
+  const [done, setDone] = useState(false);
   return (
     <View style={{ alignItems: 'center', paddingVertical: 40, paddingHorizontal: 24, gap: 8 }}>
       {icon ? (
@@ -72,8 +81,9 @@ export function EmptyState({ icon, title, message, action }: EmptyStateProps) {
         </Text>
       ) : null}
       {action ? (
-        <View style={{ marginTop: 12 }}>
-          <Button onPress={action.onPress}>{action.label}</Button>
+        <View style={{ marginTop: 12, gap: 8, alignItems: 'center' }}>
+          <View><Button disabled={done} onPress={() => { setDone(!!action.done); action.onPress?.(); }}>{done ? action.done! : action.label}</Button></View>
+          {secondAction ? <View><Button variant="tinted" onPress={secondAction.onPress}>{secondAction.label}</Button></View> : null}
         </View>
       ) : null}
     </View>

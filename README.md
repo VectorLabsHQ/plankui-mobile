@@ -57,23 +57,38 @@ export default function App() {
 ## Components
 
 Navigation: NavBar (standard, center, large, medium, search, transparent, modal), NavBarButton, TabBar, SearchField, Steps.
-Inputs: Button, IconButton, TextField, PasswordField, TextArea, Select, Checkbox, RadioGroup, Switch, Slider, Stepper, SegmentedControl, Chip, ChipRow, Rating, Calendar, Link, HoldButton, SlideConfirm, MoneyField, SignaturePad, RangeHistogram, AutonomyDial, MultiSelect, FilterBuilder, DateTimeField, PhoneField, RepeatPicker, OpeningHours, EmojiPicker, TagInput, Toolbar.
+Inputs: Button, IconButton, TextField, PasswordField, TextArea, Select, Checkbox, RadioGroup, Switch, Slider, Stepper, SegmentedControl, Chip, ChipRow, Rating, Calendar, Link, HoldButton, SlideConfirm, MoneyField, SignaturePad, RangeHistogram, AutonomyDial, MultiSelect, FilterBuilder, DateTimeField, PhoneField, RepeatPicker, OpeningHours, EmojiPicker, TagInput, Toolbar, useForm, ErrorSummary, MaskedField, TimeField, MonthField, DurationField, TimeZoneField, SurveyScale, AvatarUpload.
 Lists and layout: Screen, Card, ListSection, ListItem, DescriptionList, Divider, Collapsible, Carousel, PageControl, Timeline, SortableList, ImageCompare, ChatThread, TreeList, DataTable, OverflowRow, Pager.
 Overlays: Sheet, Drawer, Dialog, Popover, Toast, Coachmark.
-Feedback: Banner, ProgressBar, ProgressCircle, Meter, Spinner, EmptyState, Timer.
-Display: Text, Avatar, AvatarGroup, Badge, StatusDot, Glyph, Stat, CountUp, BarList, BarChart, Sparkline, WaffleChart, MessageBubble, ReactionBar, TypingIndicator, ReadMore, Marquee, Markdown, CommentPins, AudioPlayer, CodeBlock, Citation.
+Feedback: Banner, ProgressBar, ProgressCircle, Meter, Spinner, EmptyState, Timer, OfflineNotice, StateSwitch, ScreenStatus, useOutbox, Placeholder, PlaceholderRows.
+Display: Text, Avatar, AvatarGroup, Badge, StatusDot, Glyph, Stat, CountUp, BarList, BarChart, Sparkline, WaffleChart, MessageBubble, ReactionBar, TypingIndicator, ReadMore, Marquee, Markdown, CommentPins, AudioPlayer, CodeBlock, Citation, PieChart, Histogram, BulletChart, PromptSuggestions, AnswerFeedback.
 
 Every component looks the same on iOS, Android and the web, in PlankUI's own design. Only behaviour follows the platform: touch targets are at least 44 pt on iOS and 48 dp on Android, Android presses show its ripple, and the Android back button closes sheets and dialogs. Every control has screen-reader roles and labels.
 
 ## Screens
 
-Twenty-two ready-made screens built from these components ship in the package: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall, empty states, product detail, cart, order tracking, search, notifications, members, security, article, help center, ticket picker, two-factor setup, share access and email draft. Each has its code and a prompt for your agent at [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
+Thirty-one ready-made screens built from these components ship in the package: sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall, empty states, product detail, cart, order tracking, search, notifications, members, security, article, help center, ticket picker, two-factor setup, share access, email draft, edit profile, notification settings, delete account, bulk actions, maintenance, reviews, promo code, wishlist and order history. Each has its code and a prompt for your agent at [plankui.com/docs/mobile](https://plankui.com/docs/mobile).
 
 ```tsx
 import { SettingsScreen } from 'plankui-mobile/screens';
 ```
 
 They draw icons from `@plankui/icons-native`, so install it first. To change one, copy its file from `node_modules/plankui-mobile/src/screens` into your app.
+
+## Every state of a screen
+
+A screen that loads data can be full, loading, empty, broken, offline or closed to this person. `useScreenState` keeps that in one place, `StateSwitch` flips through the six while you build, and `useOutbox` holds what people do offline until they are back.
+
+```tsx
+import { StateSwitch, useScreenState } from 'plankui-mobile';
+
+const { switchProps, screenProps } = useScreenState();
+
+<StateSwitch {...switchProps} />
+<Orders {...screenProps} />
+```
+
+Your screen takes `state` and `onStateChange` (`ScreenStateProps`). Fifteen free templates with all six states written out are at [plankui.com/docs/mobile](https://plankui.com/docs/mobile). Leave the switch out of the app you ship.
 
 ## For AI agents
 

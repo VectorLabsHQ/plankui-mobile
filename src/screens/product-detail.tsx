@@ -2,10 +2,11 @@
 // group: Commerce
 // summary: Photos that swipe, name, price and rating, a colour and a size to pick, and an add to cart button fixed to the bottom.
 import { useState } from 'react';
-import { View } from 'react-native';
-import ImageIcon from '@plankui/icons-native/icons/image';
+import { Image, View } from 'react-native';
 import { Button, Carousel, Chip, ChipRow, NavBar, Rating, ReadMore, Screen, SegmentedControl, Text, useTheme, useToast } from '..';
 
+/** Sample photos from plankui.com. Put your own here. */
+const photo = (name: string) => ({ uri: `https://plankui.com/demo/photos/${name}.webp` });
 const PHOTOS = ['Front', 'Side', 'Back', 'Detail'];
 const COLOURS = ['Sand', 'Moss', 'Charcoal'];
 const SIZES = ['S', 'M', 'L', 'XL'];
@@ -27,16 +28,7 @@ export default function ProductDetail() {
     >
       <Carousel peek={1}>
         {PHOTOS.map((p) => (
-          <View
-            key={p}
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel={`Photo: ${p}`}
-            style={{ height: 260, borderRadius: t.look.r(16), backgroundColor: t.c.fill, alignItems: 'center', justifyContent: 'center', gap: 8 }}
-          >
-            <ImageIcon size={40} color={t.c.muted} />
-            <Text variant="footnote" tone="muted">{p}</Text>
-          </View>
+          <Image key={p} source={photo(`jacket-${colour === 'Sand' ? '' : `${colour.toLowerCase()}-`}${p.toLowerCase()}`)} accessible accessibilityRole="image" accessibilityLabel={`Photo: ${p}, in ${colour.toLowerCase()}`} accessibilityIgnoresInvertColors style={{ width: '100%', height: 300, borderRadius: t.look.r(16) }} />
         ))}
       </Carousel>
       <View style={{ gap: 4 }}>
@@ -57,7 +49,7 @@ export default function ProductDetail() {
         <Text variant="headline">Size</Text>
         <SegmentedControl accessibilityLabel="Size" options={SIZES} value={size} onChange={setSize} />
       </View>
-      <ReadMore lines={2}>Waxed cotton with a corduroy collar, four outside pockets and a quilted lining you can take out in spring. Cut a little long so it covers a jumper.</ReadMore>
+      <ReadMore lines={2}>Heavy cotton twill with a buttoned front, four outside pockets and a quilted lining you can take out in spring. Cut a little long so it covers a jumper.</ReadMore>
     </Screen>
   );
 }

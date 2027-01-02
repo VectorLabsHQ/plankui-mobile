@@ -31,7 +31,7 @@ export default function EmailDraft() {
       <Card>
         <DescriptionList items={[{ label: 'To', value: 'ines@corner-bakery.example' }, { label: 'Subject', value: 'Your export is fixed' }]} />
       </Card>
-      <TextArea label="Message" value={body} onChangeText={(v) => setEdits({ ...edits, [tone]: v })} rows={9} editable={left === null} />
+      <Card><TextArea label="Message" value={body} onChangeText={(v) => setEdits({ ...edits, [tone]: v })} rows={9} editable={left === null} /></Card>
       {left === null ? (
         <Button block size="lg" disabled={!body.trim()} onPress={() => setLeft(UNDO)}>Send</Button>
       ) : left ? (
